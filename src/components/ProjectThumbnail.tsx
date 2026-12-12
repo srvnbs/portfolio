@@ -18,7 +18,7 @@ export function ProjectThumbnail({
   return (
     <div
       className={`${aspectClass} overflow-hidden flex justify-center`}
-      style={{ backgroundColor: isPhoneShot ? '#f0f0f0' : theme.bg }}
+      style={{ backgroundColor: isPhoneShot ? theme.surface : theme.bg }}
     >
       <img
         src={project.image}

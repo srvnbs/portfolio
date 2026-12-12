@@ -17,9 +17,9 @@ function NavIcon({ to, active, theme, children, ariaLabel }: {
         aria-label={ariaLabel}
         className="w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center rounded-full border transition-colors duration-200 hover:scale-105"
         style={{
-          backgroundColor: active ? theme.text : 'transparent',
-          borderColor: active ? theme.text : theme.border,
-          color: active ? theme.bg : theme.text,
+          backgroundColor: active ? theme.primary : 'transparent',
+          borderColor: active ? theme.primary : theme.border,
+          color: active ? theme.onPrimary : theme.text,
         }}
       >
         <motion.span
@@ -36,7 +36,7 @@ function NavIcon({ to, active, theme, children, ariaLabel }: {
         animate={{
           opacity: active ? 1 : 0,
           scale: active ? 1 : 0.5,
-          backgroundColor: active ? theme.accent : theme.text,
+          backgroundColor: active ? theme.primary : theme.text,
         }}
         transition={{ duration: 0.25, ease: 'easeOut' }}
       />
@@ -56,9 +56,9 @@ function NavText({ to, active, theme, children }: {
         to={to}
         className="h-11 sm:h-12 flex items-center justify-center px-5 sm:px-6 rounded-full border-[1.5px] text-sm font-semibold transition-colors duration-200 hover:scale-105 whitespace-nowrap"
         style={{
-          backgroundColor: active ? theme.text : 'transparent',
-          borderColor: active ? theme.text : theme.border,
-          color: active ? theme.bg : theme.text,
+          backgroundColor: active ? theme.primary : 'transparent',
+          borderColor: active ? theme.primary : theme.border,
+          color: active ? theme.onPrimary : theme.text,
         }}
       >
         <motion.span
@@ -74,7 +74,7 @@ function NavText({ to, active, theme, children }: {
         animate={{
           opacity: active ? 1 : 0,
           scale: active ? 1 : 0.5,
-          backgroundColor: active ? theme.accent : theme.text,
+          backgroundColor: active ? theme.primary : theme.text,
         }}
         transition={{ duration: 0.25, ease: 'easeOut' }}
       />

@@ -61,7 +61,7 @@ export default function Projects() {
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-32 sm:pb-36">
       <motion.h1
-        className="text-3xl font-bold mb-2"
+        className="page-title text-3xl mb-2"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
       >
@@ -147,7 +147,7 @@ export default function Projects() {
                   className="absolute left-0 top-2 h-2 w-2 rounded-full"
                   style={{
                     backgroundColor: job.current
-                      ? theme.accent
+                      ? theme.primary
                       : `color-mix(in srgb, ${theme.border} 70%, ${theme.textMuted} 30%)`,
                   }}
                 />

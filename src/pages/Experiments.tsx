@@ -62,7 +62,7 @@ export default function Experiments() {
   return (
     <div className="max-w-2xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-32 sm:pb-36">
       <motion.h1
-        className="text-3xl font-bold mb-2"
+        className="page-title text-3xl mb-2"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
       >

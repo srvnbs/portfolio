@@ -53,7 +53,7 @@ export default function Contact() {
   return (
     <div className="max-w-xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-32 sm:pb-36">
       <motion.h1
-        className="text-3xl font-bold mb-2"
+        className="page-title text-3xl mb-2"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
       >
@@ -66,20 +66,21 @@ export default function Contact() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.05 }}
       >
-        Let's connect and create something great.
+        Email is the quickest way to reach me.
       </motion.p>
 
       <div className="flex flex-col gap-4">
         {contacts.map((contact, i) => (
-          <motion.a
+          // The card is a plain container: the link's ::after stretches over the whole
+          // card so it stays fully clickable, and the copy button sits above it as a
+          // sibling (a button nested inside a link is invalid HTML).
+          <motion.div
             key={contact.title}
-            href={contact.href}
-            target={contact.href.startsWith('mailto') ? undefined : '_blank'}
-            rel={contact.href.startsWith('mailto') ? undefined : 'noopener noreferrer'}
-            className="group flex items-center gap-4 p-5 rounded-xl border transition-all duration-200 hover:-translate-y-0.5"
+            className="group relative flex items-center gap-4 p-5 rounded-xl border transition-all duration-200 hover:-translate-y-0.5 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2"
             style={{
               backgroundColor: theme.cardBg,
               borderColor: theme.border,
+              outlineColor: theme.text,
             }}
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -89,10 +90,19 @@ export default function Contact() {
               className="w-11 h-11 rounded-full flex items-center justify-center shrink-0"
               style={{ backgroundColor: theme.bg }}
             >
-              <contact.icon className="w-5 h-5" style={{ color: theme.text }} />
+              <contact.icon className="w-5 h-5" style={{ color: theme.text }} aria-hidden="true" />
             </div>
             <div className="flex-1 min-w-0">
-              <h2 className="font-semibold text-sm">{contact.title}</h2>
+              <h2 className="font-semibold text-sm">
+                <a
+                  href={contact.href}
+                  target={contact.href.startsWith('mailto') ? undefined : '_blank'}
+                  rel={contact.href.startsWith('mailto') ? undefined : 'noopener noreferrer'}
+                  className="outline-none after:absolute after:inset-0 after:rounded-xl after:content-['']"
+                >
+                  {contact.title}
+                </a>
+              </h2>
               <p className="text-sm truncate" style={{ color: theme.textMuted }}>
                 {contact.description}
               </p>
@@ -100,7 +110,6 @@ export default function Contact() {
             <button
               type="button"
               onClick={(e) => handleCopy(contact.copyValue, i, e)}
-              onMouseDown={(e) => e.stopPropagation()}
               className={`relative z-10 h-9 flex items-center justify-center rounded-full transition-all duration-200 hover:scale-110 shrink-0 ${copiedIndex === i ? 'px-2.5' : 'w-9'}`}
               style={{ color: theme.textMuted, backgroundColor: theme.bg }}
               aria-label={`Copy ${contact.title}`}
@@ -114,7 +123,7 @@ export default function Contact() {
                     animate={{ scale: 1, opacity: 1 }}
                     exit={{ scale: 0, opacity: 0 }}
                     transition={{ duration: 0.15 }}
-                    style={{ color: theme.accent }}
+                    style={{ color: theme.primaryText }}
                   >
                     <Check className="w-3.5 h-3.5" />
                     <span className="text-xs font-medium">Copied!</span>
@@ -141,10 +150,11 @@ export default function Contact() {
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
+              aria-hidden="true"
             >
               <path d="M7 17l9.2-9.2M17 17V7H7" />
             </svg>
-          </motion.a>
+          </motion.div>
         ))}
       </div>
     </div>

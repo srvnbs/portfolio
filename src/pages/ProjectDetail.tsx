@@ -44,7 +44,7 @@ export default function ProjectDetail() {
         style={{ color: theme.textMuted }}
       >
         <ArrowLeft className="w-4 h-4" />
-        Back to projects
+        Back to work
       </Link>
 
       <motion.div
@@ -52,7 +52,7 @@ export default function ProjectDetail() {
         animate={{ opacity: 1, y: 0 }}
         className="mb-8"
       >
-        <h1 className="text-2xl sm:text-3xl font-bold mb-3">{project.title}</h1>
+        <h1 className="page-title text-2xl sm:text-3xl mb-3">{project.title}</h1>
         <p className="text-base sm:text-lg" style={{ color: theme.textSecondary }}>{project.description}</p>
       </motion.div>
 
@@ -82,7 +82,7 @@ export default function ProjectDetail() {
         >
           <div
             className="mb-10 rounded-2xl overflow-hidden p-3 sm:p-6 cursor-pointer"
-            style={{ backgroundColor: '#f0f0f0' }}
+            style={{ backgroundColor: theme.surface }}
             onClick={() => setLightboxImg(project.image)}
           >
             <img
@@ -119,7 +119,7 @@ export default function ProjectDetail() {
                       <div
                         key={j}
                         className="rounded-2xl overflow-hidden p-3 sm:p-6 cursor-pointer"
-                        style={{ backgroundColor: '#f0f0f0' }}
+                        style={{ backgroundColor: theme.surface }}
                         onClick={() => setLightboxImg(img)}
                       >
                         <img
@@ -139,6 +139,8 @@ export default function ProjectDetail() {
         </motion.div>
       )}
 
+      {/* Projects with an on-site case study don't link out; the rest point to Behance for the full write-up */}
+      {!project.caseStudy && (
       <motion.div
         className="text-center mb-16"
         initial={{ opacity: 0 }}
@@ -150,12 +152,13 @@ export default function ProjectDetail() {
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 px-6 py-3 rounded-lg text-sm font-medium transition-all hover:opacity-80"
-          style={{ backgroundColor: theme.text, color: theme.bg }}
+          style={{ backgroundColor: theme.primary, color: theme.onPrimary }}
         >
-          {project.caseStudy ? 'View on Behance' : 'View full case study on Behance'}
+          View full case study on Behance
           <ExternalLink className="w-4 h-4" />
         </a>
       </motion.div>
+      )}
 
       {/* Prev / Next navigation */}
       <motion.div

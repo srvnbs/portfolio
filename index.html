@@ -5,6 +5,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sai Sravan Biyyapu</title>
+  <!-- Set the theme before first paint so dark-mode visitors don't see a light flash.
+       Same rule as Layout.tsx: a saved toggle choice wins, otherwise the system setting. -->
+  <script>
+    try {
+      var t = localStorage.getItem('theme');
+      if (t === 'dark' || (t === null && matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
   <meta name="description" content="Senior Product Designer at Bread Financial, based in Bengaluru. Fintech, lending and consumer app design." />
   <meta name="author" content="Sai Sravan Biyyapu" />
 

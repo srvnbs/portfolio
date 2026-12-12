@@ -19,7 +19,7 @@ export default function Playground() {
       >
         Local preview
       </p>
-      <h1 className="text-3xl font-bold mb-2">Playground</h1>
+      <h1 className="page-title text-3xl mb-2">Playground</h1>
       <p className="mb-10" style={{ color: theme.textMuted }}>
         Small ideas in progress. This page is available in the local development preview.
       </p>

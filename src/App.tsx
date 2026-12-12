@@ -57,46 +57,34 @@ export default function App() {
 
             <motion.h1
               {...fadeUp(0.1)}
-              className="mb-4 leading-[1.1] text-[2.5rem] sm:text-[3rem] md:text-[3.5rem] lg:text-[4rem]"
-              style={{ fontFamily: "'Merriweather', serif", fontWeight: 400, color: theme.text }}
+              className="page-title mb-4 leading-[1.1] text-[2.5rem] sm:text-[3rem] md:text-[3.5rem] lg:text-[4rem]"
+              style={{ color: theme.text }}
             >
               Hello, I'm Sai.
             </motion.h1>
 
             <motion.div {...fadeUp(0.15)} className="max-w-[750px] mx-auto text-center">
               <p className="text-[17px] sm:text-[18px] md:text-[20px]" style={{ color: theme.text }}>
-                Senior Product Designer based in Bengaluru
-              </p>
-              <p className="mt-0 text-[17px] sm:text-[18px] md:text-[20px]" style={{ color: theme.text }}>
-                Crafting digital experiences at <a href="https://www.breadfinancial.com/" target="_blank" rel="noopener noreferrer" className="relative inline-block underline decoration-1 underline-offset-2 decoration-from-left transition-[text-decoration-thickness] duration-300 hover:decoration-[1.5px]">Bread Financial</a>.
+                Senior Product Designer at <a href="https://www.breadfinancial.com/" target="_blank" rel="noopener noreferrer" className="relative inline-block underline decoration-1 underline-offset-2 decoration-from-left transition-[text-decoration-thickness] duration-300 hover:decoration-[1.5px]">Bread Financial</a>, Bengaluru.
               </p>
             </motion.div>
 
-            <motion.div {...fadeUp(0.2)} className="mt-8">
-              <Link
-                to="/projects"
-                className="group inline-flex items-center gap-2 rounded-full px-6 py-3 text-[15px] font-semibold transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4"
-                style={{ backgroundColor: theme.text, color: theme.bg, outlineColor: theme.text }}
-              >
-                View work
-                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
-              </Link>
-            </motion.div>
           </div>
         </section>
 
         {/* Featured work */}
-        <motion.section aria-labelledby="featured-heading" {...fadeUp(0.25)}>
-          <div className="flex items-baseline justify-between gap-4 mb-5">
+        <motion.section aria-labelledby="featured-heading" {...fadeUp(0.2)}>
+          <div className="flex items-center justify-between gap-4 mb-5">
             <h2 id="featured-heading" className="text-xl font-semibold">
               Featured work
             </h2>
             <Link
               to="/projects"
-              className="text-sm underline-offset-2 hover:underline"
-              style={{ color: theme.textMuted }}
+              className="group inline-flex shrink-0 items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4"
+              style={{ backgroundColor: theme.primary, color: theme.onPrimary, outlineColor: theme.primary }}
             >
-              All projects
+              Work and experience
+              <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
             </Link>
           </div>
 

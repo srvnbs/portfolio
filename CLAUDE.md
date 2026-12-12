@@ -10,7 +10,7 @@ Personal portfolio website for Sai Sravan Biyyapu (Senior Product Designer). Mul
 
 - `npm run dev` — Dev server on port 3000 (auto-opens browser)
 - `npm run build` — Production build to `build/`
-- `npx tsc --noEmit` — Type-check (there is no test runner or linter)
+- `npx tsc --noEmit` — Type-check (there is no test runner or linter).
 
 ## Architecture
 
@@ -33,14 +33,18 @@ Adding a page means: add the lazy import + `<Route>` in `main.tsx`, and if it sh
 
 ### Theming
 
-Dark mode lives in `src/components/Layout.tsx`, not in pages. It exposes `useTheme()` → `{ darkMode, toggleDarkMode, theme }`, where `theme` is a JS object of hex colors (`bg`, `text`, `textSecondary`, `textMuted`, `accent`, `cardBg`, `border`, `cursor`). Pages style colors inline from this object (`style={{ color: theme.text }}`) rather than via Tailwind color classes or CSS variables. Layout also:
-- persists the choice to `localStorage['theme']`, falls back to `prefers-color-scheme`, and toggles `.dark` on `<html>`
+Dark mode lives in `src/components/Layout.tsx`, not in pages. It exposes `useTheme()` → `{ darkMode, toggleDarkMode, theme }`, where `theme` is a JS object of hex colors (`bg`, `text`, `textSecondary`, `textMuted`, `cardBg`, `border`, `cursor`, `surface` for screenshot backdrops, plus the brand primary: `primary` orange `#ea580c` for fills/selected states, `onPrimary` dark brown for text on it, `primaryText` for orange text on the page; `primary` is mirrored in the `--primary` CSS var for the shadcn `Button`). Page titles use the `.page-title` serif class from `globals.css`. Pages style colors inline from this object (`style={{ color: theme.text }}`) rather than via Tailwind color classes or CSS variables. Layout also:
+- saves `localStorage['theme']` only when the visitor uses the toggle; otherwise it follows `prefers-color-scheme` live. An inline script in `index.html` applies `.dark` before first paint, using the same rule.
 - animates the toggle with the View Transitions API from the click origin (`--theme-transition-x/y` CSS vars), skipped under `prefers-reduced-motion`
-- renders the custom trail cursor (desktop/non-touch only) and the `BottomNav`
+- renders `BottomNav` and `CursorTrail` (`src/components/CursorTrail.tsx`: desktop, non-touch, off under `prefers-reduced-motion`). The trail keeps its per-frame state in its own component, and Layout memoizes `theme` and the context value, so mouse movement never re-renders pages; keep it that way.
 
 ### Project / case-study content
 
-`src/data/projects.ts` is the content source: `visibleProjects` (shown; also exported as `projects`) and `archivedProjects` (hidden). Each `Project` may have a `caseStudy` with sections of paragraphs + image paths. Images are served from `public/images/projects/<id>/` and referenced by absolute paths (`/images/...`). Company logos are in `public/images/company-logos/`.
+`src/data/projects.ts` is the content source: `visibleProjects` (shown; also exported as `projects`) and `archivedProjects` (hidden). Each `Project` may have a `caseStudy` with sections of paragraphs + image paths. `featuredProjects` (an ordered list of ids at the bottom of the file) picks the cards shown on the home page. Images are served from `public/images/projects/<id>/` and referenced by absolute paths (`/images/...`). Company logos are in `public/images/company-logos/`.
+
+### Page titles and SEO
+
+Pages call `usePageTitle('<Page>')` (`src/hooks/usePageTitle.ts`) for the "<Page> – Sai Sravan Biyyapu" tab-title format; home calls it with no argument (the carrom page doesn't call it yet). Description, Open Graph, Twitter and JSON-LD tags are static in `index.html` (link-preview crawlers don't run JS); `App.tsx` only sets favicon and canonical at runtime.
 
 ### Carrom game
 
