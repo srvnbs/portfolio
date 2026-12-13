@@ -71,16 +71,13 @@ export default function Contact() {
 
       <div className="flex flex-col gap-4">
         {contacts.map((contact, i) => (
-          // The card is a plain container: the link's ::after stretches over the whole
-          // card so it stays fully clickable, and the copy button sits above it as a
-          // sibling (a button nested inside a link is invalid HTML).
+          // The card itself is static; only the copy button and the open-link arrow are interactive.
           <motion.div
             key={contact.title}
-            className="group relative flex items-center gap-4 p-5 rounded-xl border transition-all duration-200 hover:-translate-y-0.5 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2"
+            className="flex items-center gap-4 p-5 rounded-xl border"
             style={{
               backgroundColor: theme.cardBg,
               borderColor: theme.border,
-              outlineColor: theme.text,
             }}
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -93,16 +90,7 @@ export default function Contact() {
               <contact.icon className="w-5 h-5" style={{ color: theme.text }} aria-hidden="true" />
             </div>
             <div className="flex-1 min-w-0">
-              <h2 className="font-semibold text-sm">
-                <a
-                  href={contact.href}
-                  target={contact.href.startsWith('mailto') ? undefined : '_blank'}
-                  rel={contact.href.startsWith('mailto') ? undefined : 'noopener noreferrer'}
-                  className="outline-none after:absolute after:inset-0 after:rounded-xl after:content-['']"
-                >
-                  {contact.title}
-                </a>
-              </h2>
+              <h2 className="font-semibold text-sm">{contact.title}</h2>
               <p className="text-sm truncate" style={{ color: theme.textMuted }}>
                 {contact.description}
               </p>
@@ -110,8 +98,8 @@ export default function Contact() {
             <button
               type="button"
               onClick={(e) => handleCopy(contact.copyValue, i, e)}
-              className={`relative z-10 h-9 flex items-center justify-center rounded-full transition-all duration-200 hover:scale-110 shrink-0 ${copiedIndex === i ? 'px-2.5' : 'w-9'}`}
-              style={{ color: theme.textMuted, backgroundColor: theme.bg }}
+              className={`h-9 flex items-center justify-center rounded-full transition-all duration-200 hover:scale-110 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 ${copiedIndex === i ? 'px-2.5' : 'w-9'}`}
+              style={{ color: theme.textMuted, backgroundColor: theme.bg, outlineColor: theme.text }}
               aria-label={`Copy ${contact.title}`}
             >
               <AnimatePresence mode="wait" initial={false}>
@@ -141,9 +129,16 @@ export default function Contact() {
                 )}
               </AnimatePresence>
             </button>
+            <a
+              href={contact.href}
+              target={contact.href.startsWith('mailto') ? undefined : '_blank'}
+              rel={contact.href.startsWith('mailto') ? undefined : 'noopener noreferrer'}
+              aria-label={contact.href.startsWith('mailto') ? `Send an email to ${contact.description}` : `Open ${contact.title} (opens in a new tab)`}
+              className="group w-9 h-9 flex items-center justify-center rounded-full transition-all duration-200 hover:scale-110 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2"
+              style={{ color: theme.textMuted, backgroundColor: theme.bg, outlineColor: theme.text }}
+            >
             <svg
-              className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
-              style={{ color: theme.textMuted }}
+              className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -154,6 +149,7 @@ export default function Contact() {
             >
               <path d="M7 17l9.2-9.2M17 17V7H7" />
             </svg>
+            </a>
           </motion.div>
         ))}
       </div>

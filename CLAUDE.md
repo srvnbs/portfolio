@@ -24,7 +24,7 @@ Personal portfolio website for Sai Sravan Biyyapu (Senior Product Designer). Mul
 `src/main.tsx` defines all routes inside `BrowserRouter`, wrapped in `<Layout>`. Every page except `/` is lazy-loaded with a `Suspense` fallback.
 
 - `/` — home (`src/App.tsx`)
-- `/projects`, `/projects/:id` — work listing and case-study detail
+- `/work`, `/work/:id` — work listing and case-study detail (old `/projects` URLs 301 to these via `public/_redirects`). The Work page also shows experience, products designed and skills from the resume (`src/data/resume.ts`, mirroring `public/SaiSravan_CV.pdf`; keep them in sync) and a "Download resume" CTA
 - `/experiments` and `/experiments/{carroms,marble-solitaire,terminal}` — mini-games/experiments; the index list lives in the `experiments` array in `src/pages/Experiments.tsx`
 - `/playground`, `/playground/letter-rain` — **dev-only**: registered only when `import.meta.env.DEV`, so they don't exist in production builds (BottomNav shows the Playground link conditionally too)
 - `/contact`

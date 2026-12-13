@@ -67,7 +67,7 @@ export function BottomNav() {
   const { darkMode, toggleDarkMode, theme } = useTheme();
 
   const isHome = pathname === '/';
-  const isProjects = pathname.startsWith('/projects');
+  const isProjects = pathname.startsWith('/work');
   const isExperiments = pathname.startsWith('/experiments');
   const isPlayground = pathname.startsWith('/playground');
   const isContact = pathname === '/contact';
@@ -90,7 +90,7 @@ export function BottomNav() {
           </svg>
         </NavIcon>
 
-        <NavIcon to="/projects" active={isProjects} theme={theme} ariaLabel="Work">
+        <NavIcon to="/work" active={isProjects} theme={theme} ariaLabel="Work">
           <svg className="w-5 h-5" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true">
             <path d="M48 160a32 32 0 0 1 32-32h352a32 32 0 0 1 32 32v256a32 32 0 0 1-32 32H80a32 32 0 0 1-32-32V160zm112-32V96a48 48 0 0 1 48-48h96a48 48 0 0 1 48 48v32h-48V96h-96v32h-48z" />
             <path d="M64 240h384" fill="none" stroke={theme.cardBg} strokeWidth="24" />

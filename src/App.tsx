@@ -69,7 +69,7 @@ export default function App() {
 
             <motion.div {...fadeUp(0.2)} className="mt-10">
               <Link
-                to="/projects"
+                to="/work"
                 className="group inline-flex items-center gap-2 rounded-full px-6 py-3 text-base font-semibold transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4"
                 style={{ backgroundColor: theme.primary, color: theme.onPrimary, outlineColor: theme.primary }}
               >

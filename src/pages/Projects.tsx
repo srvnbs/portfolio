@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Download } from 'lucide-react';
 import { useTheme } from '../components/Layout';
 import { ProjectThumbnail } from '../components/ProjectThumbnail';
 import { projects } from '../data/projects';
+import { products, skills, RESUME_PDF } from '../data/resume';
 import { usePageTitle } from '../hooks/usePageTitle';
 
 type Role = { title: string; dates: string };
@@ -12,7 +13,7 @@ type Company = {
   company: string;
   logo: string;
   url: string;
-  /** Overall span at the company; shown next to the company name. */
+  /** Overall span at the company; shown next to the company name for single-role companies. */
   dates: string;
   /** Most recent first. A single role is shown without its own dates. */
   roles: Role[];
@@ -68,7 +69,7 @@ export default function Projects() {
         Work
       </motion.h1>
       <motion.p
-        className="mb-10 leading-relaxed"
+        className="mb-6 leading-relaxed"
         style={{ color: theme.textMuted }}
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -78,6 +79,23 @@ export default function Projects() {
         lending products for banks, NBFCs and fintechs, from loan origination and business-rules tools
         to back-office portals and field-officer apps.
       </motion.p>
+      <motion.div
+        className="mb-10"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.1 }}
+      >
+        <a
+          href={RESUME_PDF}
+          download="SaiSravan_CV.pdf"
+          className="group inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4"
+          style={{ backgroundColor: theme.primary, color: theme.onPrimary, outlineColor: theme.primary }}
+        >
+          <Download className="w-4 h-4" aria-hidden="true" />
+          Download resume
+          <span className="sr-only">(PDF)</span>
+        </a>
+      </motion.div>
 
       {/* Projects */}
       <section aria-labelledby="projects-heading" className="mb-14">
@@ -93,7 +111,7 @@ export default function Projects() {
               transition={{ delay: 0.1 + i * 0.05 }}
             >
               <Link
-                to={`/projects/${project.id}`}
+                to={`/work/${project.id}`}
                 className="group block rounded-xl border overflow-hidden transition-all duration-200 hover:-translate-y-1"
                 style={{
                   backgroundColor: theme.cardBg,
@@ -124,6 +142,7 @@ export default function Projects() {
       {/* Experience */}
       <motion.section
         aria-labelledby="experience-heading"
+        className="mb-14"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
@@ -174,9 +193,12 @@ export default function Projects() {
                           {job.company}
                         </a>
                       </h3>
-                      <p className="text-[13px] leading-5 whitespace-nowrap" style={{ color: theme.textMuted }}>
-                        {job.dates}
-                      </p>
+                      {/* Multi-role companies show dates per role instead of an overall span */}
+                      {!multiRole && (
+                        <p className="text-[13px] leading-5 whitespace-nowrap" style={{ color: theme.textMuted }}>
+                          {job.dates}
+                        </p>
+                      )}
                     </div>
                     {multiRole ? (
                       <ul className="mt-1 space-y-0.5">
@@ -205,6 +227,63 @@ export default function Projects() {
           </ol>
         </div>
       </motion.section>
+
+      {/* Products designed */}
+      <section aria-labelledby="products-heading" className="mb-14">
+        <h2 id="products-heading" className="text-xl font-semibold mb-4">
+          Products designed
+        </h2>
+        <ol className="space-y-5">
+          {products.map((product) => (
+            <li key={product.name}>
+              <h3 className="text-[15px] font-semibold leading-6">
+                {product.name}
+                {product.platform && (
+                  <span className="font-normal" style={{ color: theme.textMuted }}> · {product.platform}</span>
+                )}
+              </h3>
+              <p className="text-sm leading-relaxed" style={{ color: theme.textSecondary }}>{product.summary}</p>
+              {(product.outcome || product.details) && (
+                <ul className="mt-1.5 space-y-1 list-disc pl-5 text-sm leading-relaxed" style={{ color: theme.textMuted }}>
+                  {product.outcome && (
+                    <li className="font-semibold" style={{ color: theme.text }}>{product.outcome}</li>
+                  )}
+                  {product.details?.map((detail) => <li key={detail}>{detail}</li>)}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* Skills */}
+      <section aria-labelledby="skills-heading">
+        <h2 id="skills-heading" className="text-xl font-semibold mb-4">
+          Skills
+        </h2>
+        <dl className="space-y-3">
+          {skills.map(([group, items]) => (
+            <div key={group} className="grid gap-0.5 sm:grid-cols-[180px_1fr] sm:gap-6">
+              <dt className="text-[15px] font-semibold leading-6">{group}</dt>
+              <dd className="text-sm leading-6" style={{ color: theme.textSecondary }}>{items.join(' · ')}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {/* Closing CTA: repeats the download for readers who reach the end of the page */}
+      <div className="mt-14 pt-10 border-t flex justify-center" style={{ borderColor: theme.border }}>
+        <a
+          href={RESUME_PDF}
+          download="SaiSravan_CV.pdf"
+          className="group inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4"
+          style={{ backgroundColor: theme.primary, color: theme.onPrimary, outlineColor: theme.primary }}
+        >
+          <Download className="w-4 h-4" aria-hidden="true" />
+          Download resume
+          <span className="sr-only">(PDF)</span>
+        </a>
+      </div>
     </div>
   );
 }

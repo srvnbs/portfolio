@@ -31,7 +31,7 @@ createRoot(document.getElementById("root")!).render(
       <Routes>
         <Route path="/" element={<App />} />
         <Route
-          path="/projects"
+          path="/work"
           element={
             <Suspense fallback={<LazyFallback />}>
               <Projects />
@@ -39,7 +39,7 @@ createRoot(document.getElementById("root")!).render(
           }
         />
         <Route
-          path="/projects/:id"
+          path="/work/:id"
           element={
             <Suspense fallback={<LazyFallback />}>
               <ProjectDetail />

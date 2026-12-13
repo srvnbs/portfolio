@@ -34,12 +34,12 @@ export default function ProjectDetail() {
     return () => { document.body.style.overflow = ''; window.removeEventListener('keydown', handleKey); };
   }, [lightboxImg, closeLightbox]);
 
-  if (!project) return <Navigate to="/projects" replace />;
+  if (!project) return <Navigate to="/work" replace />;
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-32 sm:pb-36">
       <Link
-        to="/projects"
+        to="/work"
         className="inline-flex items-center gap-2 mb-8 text-sm transition-opacity hover:opacity-70"
         style={{ color: theme.textMuted }}
       >
@@ -170,7 +170,7 @@ export default function ProjectDetail() {
       >
         {prevProject ? (
           <Link
-            to={`/projects/${prevProject.id}`}
+            to={`/work/${prevProject.id}`}
             className="flex flex-col gap-1 transition-opacity hover:opacity-70"
           >
             <span className="text-xs" style={{ color: theme.textMuted }}>Previous</span>
@@ -179,7 +179,7 @@ export default function ProjectDetail() {
         ) : <div />}
         {nextProject ? (
           <Link
-            to={`/projects/${nextProject.id}`}
+            to={`/work/${nextProject.id}`}
             className="flex flex-col gap-1 items-end transition-opacity hover:opacity-70"
           >
             <span className="text-xs" style={{ color: theme.textMuted }}>Next</span>
