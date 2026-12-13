@@ -46,8 +46,9 @@ function NavText({ to, active, theme, children }: {
         className="h-11 sm:h-12 flex items-center justify-center px-5 sm:px-6 rounded-full border-[1.5px] text-sm font-semibold transition-colors duration-200 hover:scale-105 whitespace-nowrap"
         style={{
           borderColor: active ? theme.primary : theme.border,
-          // Label stays theme.text: orange #ea580c is under 4.5:1 for small text on white
-          color: theme.text,
+          // Deliberate exception to the no-small-orange-text rule (3.6:1 on white, 4.4:1 on dark);
+          // the orange border also marks the selected tab.
+          color: active ? theme.primary : theme.text,
         }}
       >
         <motion.span

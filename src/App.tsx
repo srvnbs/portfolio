@@ -39,9 +39,9 @@ export default function App() {
 
   return (
     <div>
-      <main className="container mx-auto px-6 sm:px-8 max-w-[1200px] pb-32 sm:pb-36">
+      <main className="container mx-auto px-6 sm:px-8 max-w-[1200px] min-h-svh flex flex-col justify-center pt-12 pb-32 sm:pb-36">
         {/* Hero */}
-        <section className="flex flex-col items-center pt-16 sm:pt-24 pb-14 sm:pb-20">
+        <section className="flex flex-col items-center">
           <div className="max-w-[800px] w-full text-center">
             <motion.div {...fadeUp(0)} className="mb-8">
               <div className="w-[100px] h-[100px] sm:w-[120px] sm:h-[120px] md:w-[150px] md:h-[150px] mx-auto rounded-full overflow-hidden">
