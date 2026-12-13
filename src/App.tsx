@@ -4,8 +4,6 @@ import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { ImageWithFallback } from './components/figma/ImageWithFallback';
 import { useTheme } from './components/Layout';
-import { ProjectThumbnail } from './components/ProjectThumbnail';
-import { featuredProjects } from './data/projects';
 import { usePageTitle } from './hooks/usePageTitle';
 import profileImage from 'figma:asset/81f683565768878cc7a4a6d9706864377017a4e4.png';
 
@@ -69,52 +67,18 @@ export default function App() {
               </p>
             </motion.div>
 
+            <motion.div {...fadeUp(0.2)} className="mt-10">
+              <Link
+                to="/projects"
+                className="group inline-flex items-center gap-2 rounded-full px-6 py-3 text-base font-semibold transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4"
+                style={{ backgroundColor: theme.primary, color: theme.onPrimary, outlineColor: theme.primary }}
+              >
+                View work samples
+                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+              </Link>
+            </motion.div>
           </div>
         </section>
-
-        {/* Featured work */}
-        <motion.section aria-labelledby="featured-heading" {...fadeUp(0.2)}>
-          <div className="flex items-center justify-between gap-4 mb-5">
-            <h2 id="featured-heading" className="text-xl font-semibold">
-              Featured work
-            </h2>
-            <Link
-              to="/projects"
-              className="group inline-flex shrink-0 items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4"
-              style={{ backgroundColor: theme.primary, color: theme.onPrimary, outlineColor: theme.primary }}
-            >
-              Work and experience
-              <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {featuredProjects.map((project) => (
-              <li key={project.id}>
-                <Link
-                  to={`/projects/${project.id}`}
-                  className="group flex h-full flex-col rounded-xl border overflow-hidden transition-transform duration-200 hover:-translate-y-1"
-                  style={{ backgroundColor: theme.cardBg, borderColor: theme.border, color: theme.text }}
-                >
-                  <ProjectThumbnail project={project} aspectClass="aspect-[4/3]" />
-                  <div className="p-4 flex items-start justify-between gap-2">
-                    <div>
-                      <h3 className="font-semibold">{project.title}</h3>
-                      <p className="text-sm mt-1" style={{ color: theme.textMuted }}>
-                        {project.outcome ?? project.description}
-                      </p>
-                    </div>
-                    <ArrowRight
-                      className="w-4 h-4 shrink-0 mt-1 transition-transform duration-200 group-hover:translate-x-1"
-                      style={{ color: theme.textMuted }}
-                      aria-hidden="true"
-                    />
-                  </div>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </motion.section>
       </main>
     </div>
   );

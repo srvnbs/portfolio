@@ -82,7 +82,7 @@ export default function Projects() {
       {/* Projects */}
       <section aria-labelledby="projects-heading" className="mb-14">
         <h2 id="projects-heading" className="text-xl font-semibold mb-4">
-          Selected projects
+          Work samples
         </h2>
         <div className="grid grid-cols-1 gap-6">
           {projects.map((project, i) => (

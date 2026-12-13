@@ -17,7 +17,6 @@ type ThemeContextType = {
     surface: string;
     primary: string;
     onPrimary: string;
-    primaryText: string;
   };
 };
 
@@ -95,12 +94,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
     cursor: darkMode ? '#f5f5f5' : '#2d2d2d',
     // Neutral backdrop behind screenshots (thumbnails, case-study images)
     surface: darkMode ? '#2a2a2a' : '#f0f0f0',
-    // Brand primary (orange): filled buttons, selected states, markers.
-    // onPrimary is the text/icon color on a primary fill (5.1:1);
-    // primaryText is orange for text on the page background (≥4.5:1 in both themes).
+    // Brand primary: one orange in both themes, for fills, borders, icons and markers.
+    // It clears 3:1 for non-text UI on every background (white 3.6:1, dark 4.4:1+) but
+    // not 4.5:1 for small text on white, so don't use it for body/small text; use
+    // onPrimary (5.1:1) for text on an orange fill.
     primary: '#ea580c',
     onPrimary: '#2a0c03',
-    primaryText: darkMode ? '#fb923c' : '#c2410c',
   }), [darkMode]);
   const contextValue = useMemo(() => ({ darkMode, toggleDarkMode, theme }), [darkMode, toggleDarkMode, theme]);
 

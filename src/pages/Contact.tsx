@@ -123,9 +123,9 @@ export default function Contact() {
                     animate={{ scale: 1, opacity: 1 }}
                     exit={{ scale: 0, opacity: 0 }}
                     transition={{ duration: 0.15 }}
-                    style={{ color: theme.primaryText }}
+                    style={{ color: theme.text }}
                   >
-                    <Check className="w-3.5 h-3.5" />
+                    <Check className="w-3.5 h-3.5" style={{ color: theme.primary }} />
                     <span className="text-xs font-medium">Copied!</span>
                   </motion.span>
                 ) : (
