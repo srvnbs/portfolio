@@ -407,3 +407,41 @@ html {
     opacity: 0;
   }
 }
+
+/* Wireframe mode (easter egg: triple-tap the home photo; see Layout.tsx).
+   Figma's outline mode on plain blue: every fill, shadow and colour is
+   removed and each layer is drawn as a thin white outline, text as hollow
+   glyphs and images as crossed-out frames. White only. The overlay (title
+   block, measurements) is drawn normally. */
+.wireframe-mode *:not(.wireframe-overlay, .wireframe-overlay *) {
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  border-color: rgba(255, 255, 255, 0.85) !important;
+  color: transparent !important;
+  -webkit-text-stroke: 0.6px #ffffff;
+  outline: 1px solid rgba(255, 255, 255, 0.35);
+  outline-offset: -1px;
+}
+.wireframe-mode :is(h1, h2, h3):not(.wireframe-overlay *) {
+  -webkit-text-stroke-width: 1px;
+}
+.wireframe-mode svg:not(.wireframe-overlay *),
+.wireframe-mode svg *:not(.wireframe-overlay *) {
+  fill: none !important;
+  stroke: #ffffff !important;
+  outline: none;
+}
+/* Images: hide the picture inside its own box and draw Figma's crossed frame */
+.wireframe-mode img:not(.wireframe-overlay *) {
+  object-position: -99999px 0;
+  background-image:
+    linear-gradient(to top right, transparent calc(50% - 0.5px), rgba(255, 255, 255, 0.6) 50%, transparent calc(50% + 0.5px)),
+    linear-gradient(to bottom right, transparent calc(50% - 0.5px), rgba(255, 255, 255, 0.6) 50%, transparent calc(50% + 0.5px)) !important;
+  outline: 1px solid #ffffff;
+}
+.wireframe-mode :focus-visible {
+  outline: 2px solid #ffffff !important;
+  outline-offset: 2px !important;
+}

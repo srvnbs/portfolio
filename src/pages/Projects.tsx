@@ -71,14 +71,15 @@ export default function Projects() {
       </motion.h1>
       <motion.p
         className="mb-6 text-body leading-relaxed"
-        style={{ color: theme.textMuted }}
+        style={{ color: theme.textSecondary }}
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.05 }}
       >
-        I'm a Senior Product Designer at Bread Financial. Before that, I spent five years designing
-        lending products for banks, NBFCs and fintechs, from loan origination and business-rules tools
-        to back-office portals and field-officer apps.
+        I've spent six years designing for both sides of the counter: the people who use a product,
+        and the businesses that run it. That's meant consumer apps, B2B platforms and the internal
+        tools in between. Today I'm a Senior Product Designer at Bread Financial, designing credit card
+        experiences for customers.
       </motion.p>
       <motion.div
         className="mb-10"

@@ -25,7 +25,7 @@ export function ProjectThumbnail({
         alt=""
         className={
           isPhoneShot
-            ? 'w-[55%] object-cover object-top mt-8 rounded-t-[2rem] transition-transform duration-300 group-hover:scale-105'
+            ? 'w-[30%] object-cover object-top mt-5 rounded-t-[1.25rem] transition-transform duration-300 group-hover:scale-105'
             : 'w-full h-full object-cover transition-transform duration-300 group-hover:scale-105'
         }
         loading="lazy"

@@ -3,10 +3,14 @@ import { flushSync } from 'react-dom';
 import { useLocation } from 'react-router-dom';
 import { BottomNav } from './BottomNav';
 import { CursorTrail } from './CursorTrail';
+import { WireframeOverlay } from './WireframeOverlay';
 
 type ThemeContextType = {
   darkMode: boolean;
   toggleDarkMode: (origin: { x: number; y: number }) => void;
+  /** Easter egg: triple-tap the home photo. Lasts until toggled again or the page reloads. */
+  wireframe: boolean;
+  toggleWireframe: (origin: { x: number; y: number }) => void;
   theme: {
     bg: string;
     text: string;
@@ -26,6 +30,25 @@ type ViewTransitionDocument = Document & {
 };
 
 const ThemeContext = createContext<ThemeContextType>(null!);
+
+/**
+ * Wireframe mode palette: white on blue, nothing else; globals.css turns the page
+ * into outlines on top of this. Blue on purpose: grey or white would read as the
+ * light or dark theme, while blue marks it as an experimental view.
+ * All text colours clear 4.5:1 on bg.
+ */
+const WIREFRAME: ThemeContextType['theme'] = {
+  bg: '#0b4f8a',
+  text: '#ffffff',
+  textSecondary: '#dbe9f6',
+  textMuted: '#b9d3ec',
+  cardBg: '#0b4f8a',
+  border: 'rgba(255, 255, 255, 0.45)',
+  cursor: '#ffffff',
+  surface: '#0e5a9b',
+  primary: '#ffffff',
+  onPrimary: '#0b4f8a',
+};
 
 const SITE_URL = 'https://saisravan.netlify.app';
 
@@ -49,6 +72,21 @@ function useCanonicalLink() {
 }
 export const useTheme = () => useContext(ThemeContext);
 
+/**
+ * Runs a theme change as a circle that grows from `origin` (View Transitions API),
+ * or instantly where unsupported or under prefers-reduced-motion.
+ */
+function revealFrom({ x, y }: { x: number; y: number }, update: () => void) {
+  const startViewTransition = (document as ViewTransitionDocument).startViewTransition;
+  if (!startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    update();
+    return;
+  }
+  document.documentElement.style.setProperty('--theme-transition-x', `${x}px`);
+  document.documentElement.style.setProperty('--theme-transition-y', `${y}px`);
+  startViewTransition.call(document, () => flushSync(update));
+}
+
 export function Layout({ children }: { children: React.ReactNode }) {
   useCanonicalLink();
 
@@ -61,23 +99,20 @@ export function Layout({ children }: { children: React.ReactNode }) {
     return window.matchMedia('(prefers-color-scheme: dark)').matches;
   });
 
-  const toggleDarkMode = useCallback(({ x, y }: { x: number; y: number }) => {
+  const toggleDarkMode = useCallback((origin: { x: number; y: number }) => {
     // Only an explicit toggle is saved, so visitors who never touch it keep following their system setting.
-    const updateTheme = () =>
+    revealFrom(origin, () =>
       setDarkMode(current => {
         localStorage.setItem('theme', current ? 'light' : 'dark');
         return !current;
-      });
-    const startViewTransition = (document as ViewTransitionDocument).startViewTransition;
+      }),
+    );
+  }, []);
 
-    if (!startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      updateTheme();
-      return;
-    }
-
-    document.documentElement.style.setProperty('--theme-transition-x', `${x}px`);
-    document.documentElement.style.setProperty('--theme-transition-y', `${y}px`);
-    startViewTransition.call(document, () => flushSync(updateTheme));
+  // Never saved: a reload always brings the normal site back.
+  const [wireframe, setWireframe] = useState(false);
+  const toggleWireframe = useCallback((origin: { x: number; y: number }) => {
+    revealFrom(origin, () => setWireframe(on => !on));
   }, []);
 
   // Follow system theme changes until the visitor picks one with the toggle
@@ -92,11 +127,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
   // Apply the theme to <html> and the browser chrome
   useEffect(() => {
-    if (darkMode) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
+    // Wireframe is a dark ground, so it keeps Tailwind's dark: variants on too
+    document.documentElement.classList.toggle('dark', darkMode || wireframe);
+    document.documentElement.classList.toggle('wireframe', wireframe);
 
     let themeColorMeta = document.querySelector('meta[name="theme-color"]') as HTMLMetaElement;
     if (!themeColorMeta) {
@@ -104,11 +137,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
       themeColorMeta.name = 'theme-color';
       document.head.appendChild(themeColorMeta);
     }
-    themeColorMeta.content = darkMode ? '#0a0a0a' : '#ffffff';
-  }, [darkMode]);
+    themeColorMeta.content = wireframe ? WIREFRAME.bg : darkMode ? '#0a0a0a' : '#ffffff';
+  }, [darkMode, wireframe]);
 
   // Memoized so context consumers re-render only when the theme actually changes
-  const theme = useMemo(() => ({
+  const theme = useMemo(() => wireframe ? WIREFRAME : ({
     bg: darkMode ? '#1a1a1a' : '#ffffff',
     text: darkMode ? '#f5f5f5' : '#1a1a1a',
     textSecondary: darkMode ? '#b0b0b0' : '#3a3a3a',
@@ -124,13 +157,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
     // onPrimary (5.1:1) for text on an orange fill.
     primary: '#ea580c',
     onPrimary: '#2a0c03',
-  }), [darkMode]);
-  const contextValue = useMemo(() => ({ darkMode, toggleDarkMode, theme }), [darkMode, toggleDarkMode, theme]);
+  }), [darkMode, wireframe]);
+  const contextValue = useMemo(
+    () => ({ darkMode, toggleDarkMode, wireframe, toggleWireframe, theme }),
+    [darkMode, toggleDarkMode, wireframe, toggleWireframe, theme],
+  );
 
   return (
     <ThemeContext.Provider value={contextValue}>
-      <div className="min-h-screen relative font-['Inter',sans-serif]" style={{ backgroundColor: theme.bg, color: theme.text }}>
+      <div className={`min-h-screen relative font-['Inter',sans-serif] ${wireframe ? 'wireframe-mode' : ''}`} style={{ backgroundColor: theme.bg, color: theme.text }}>
         <CursorTrail color={theme.cursor} />
+        {wireframe && <WireframeOverlay />}
 
         {children}
         <BottomNav />

@@ -3,6 +3,7 @@ import { Link, useParams, Navigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowLeft, ExternalLink, X } from 'lucide-react';
 import { useTheme } from '../components/Layout';
+import { PreviewLink } from '../components/PreviewLink';
 import { projects } from '../data/projects';
 import { usePageTitle } from '../hooks/usePageTitle';
 
@@ -51,8 +52,11 @@ export default function ProjectDetail() {
         animate={{ opacity: 1, y: 0 }}
         className="mb-8"
       >
-        <h1 className="page-title text-title mb-3">{project.title}</h1>
-        <p className="text-lead" style={{ color: theme.textSecondary }}>{project.description}</p>
+        <h1 data-wf="project-title" className="page-title text-title mb-3">{project.title}</h1>
+        <p data-wf="project-summary" className="text-lead" style={{ color: theme.textSecondary }}>{project.description}</p>
+        {project.date && (
+          <p data-wf="project-date" className="text-caption mt-2" style={{ color: theme.textMuted }}>{project.date}</p>
+        )}
       </motion.div>
 
       {!project.caseStudy && (
@@ -79,6 +83,7 @@ export default function ProjectDetail() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.15 }}
         >
+          {!project.caseStudy.hideCover && (
           <div
             className="mb-10 rounded-2xl overflow-hidden p-3 sm:p-6 cursor-pointer"
             style={{ backgroundColor: theme.surface }}
@@ -91,8 +96,9 @@ export default function ProjectDetail() {
               loading="lazy"
             />
           </div>
+          )}
 
-          <p className="text-lead mb-10" style={{ color: theme.textSecondary }}>
+          <p className="text-body leading-relaxed mb-10" style={{ color: theme.textSecondary }}>
             {project.caseStudy.overview}
           </p>
 
@@ -107,11 +113,20 @@ export default function ProjectDetail() {
                 <h2 className="text-heading font-semibold mb-4">{section.title}</h2>
                 <div className="flex flex-col gap-3">
                   {section.content.map((paragraph, j) => (
-                    <p key={j} className="leading-relaxed" style={{ color: theme.textSecondary }}>
+                    <p key={j} className="text-body leading-relaxed" style={{ color: theme.textSecondary }}>
                       {paragraph}
                     </p>
                   ))}
                 </div>
+                {section.links && (
+                  <ol className="list-decimal pl-5 flex flex-col gap-2" style={{ color: theme.textSecondary }}>
+                    {section.links.map(link => (
+                      <li key={link.href}>
+                        <PreviewLink href={link.href}>{link.label}</PreviewLink>
+                      </li>
+                    ))}
+                  </ol>
+                )}
                 {section.images && (
                   <div className="flex flex-wrap gap-3 sm:gap-4 mt-6 justify-center">
                     {section.images.map((img, j) => (

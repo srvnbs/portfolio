@@ -2,12 +2,16 @@ export type CaseStudySection = {
   title: string;
   content: string[];
   images?: string[];
+  /** External links listed under the content (each needs an entry in linkPreviews.ts). */
+  links?: { label: string; href: string }[];
 };
 
 export type CaseStudy = {
   subtitle: string;
   overview: string;
   heroImages?: string[];
+  /** Skip the project image above the overview. */
+  hideCover?: boolean;
   sections: CaseStudySection[];
 };
 
@@ -21,12 +25,15 @@ export type Project = {
   image: string;
   /** One-line result shown on the home page's featured cards. */
   outcome?: string;
+  /** When the project was done, e.g. "April 2023"; shown quietly on the project page. */
+  date?: string;
   caseStudy?: CaseStudy;
 };
 
 export const visibleProjects: Project[] = [
   {
     id: "kirana-points",
+    date: "October 2025",
     title: "Kirana Points",
     description: "A loyalty points system for retail kirana stores.",
     url: "https://www.behance.net/gallery/236191079/Kirana-Points-Case-Study",
@@ -75,6 +82,7 @@ export const visibleProjects: Project[] = [
   },
   {
     id: "habit-box",
+    date: "July 2025",
     title: "Habit Box",
     description: "A digital product for building and tracking daily habits.",
     url: "https://www.behance.net/gallery/236186923/Habit-Box-Case-Study",
@@ -161,12 +169,140 @@ export const visibleProjects: Project[] = [
   },
   {
     id: "wallet-genz",
-    title: "A Wallet for Gen Z",
-    description: "A modern digital wallet tailored for Generation Z users.",
+    date: "April 2023",
+    title: "Tally",
+    description: "A digital wallet for Gen Z, designed as part of a design challenge.",
     url: "https://www.behance.net/gallery/168678339/Wallet-for-Gen-Z",
-    showBehanceButton: true,
-    image: "/images/projects/wallet-genz.jpg",
+    image: "/images/projects/wallet-genz/home.png",
     outcome: "Reimagined the everyday digital wallet around how Gen Z users spend and save.",
+    caseStudy: {
+      subtitle: "A digital wallet for Gen Z",
+      hideCover: true,
+      overview: "This is a design challenge I took on as an assignment. The brief: one of our clients, an Australian bank, asked us to put together a team to launch a new wallet tailored to Generation Z (people born between the mid-to-late 1990s and the 2010s). Their goal is to capture the younger generation of users they are not reaching today. I called the app Tally: it lets first-time earners pay quickly and keep a tally of where their money goes.",
+      sections: [
+        {
+          title: "Who are the users?",
+          content: [
+            "Gen Z makes up 20% of the Australian population. These tech-savvy users were born between 1998 and 2010; most are teenagers and young adults who are students or have just started earning.",
+            "This generation has the highest literacy rate of all, and is expected to make up 27% of the Australian workforce by 2025.",
+          ],
+        },
+        {
+          title: "Persona",
+          content: [
+            "I couldn’t find real Australian users to interview, so this persona is based on internet research.",
+          ],
+          images: ["/images/projects/wallet-genz/persona.png"],
+        },
+        {
+          title: "Why these users?",
+          content: [
+            "Reach: they are easy to reach through the internet and social media.",
+            "Adaptability: they are comfortable exploring new apps and technologies, and can quickly become recurring users.",
+            "Opportunity: they have just started earning. Gaining their trust now increases the chances of long-term customer retention.",
+          ],
+        },
+        {
+          title: "Redefining the problem",
+          content: [
+            "Money and transactions are an indispensable part of life, and thousands of payments happen every day. With rising literacy and more people earning, making payments as seamless and quick as possible can mean less frustration and more productivity.",
+            "Starting to earn is an exciting period in a person’s life, but it also brings the challenge of managing income and expenses. Keeping track of where the money goes is hard.",
+            "Gen Z is mostly tech-savvy and likely to own a smartphone. A mobile app makes the bank reachable and accessible to most of the target audience, and could grow the bank’s customer base.",
+          ],
+        },
+        {
+          title: "Ideas and prioritization",
+          content: [
+            "1. Handle payments with NFC and QR scan, to pay businesses or contacts.",
+            "2. Build a smart watch app for payments.",
+            "3. Track expense categories and show insights like the most-spent categories.",
+            "4. Find deals and coupons for the most-spent category.",
+            "5. Educate users about financial investments and methods through carousels or short videos.",
+            "I plotted each idea by impact against effort to decide what goes into the first release.",
+          ],
+          images: ["/images/projects/wallet-genz/prioritization.png"],
+        },
+        {
+          title: "User tasks",
+          content: [
+            "After prioritizing features, and based on my own experience, I chose these core tasks for the MVP. More user research and conversations with developers about effort would be needed to finalize them.",
+            "Payments: through contact, NFC, QR code, card and bank transfer.",
+            "Transaction history and expenses: spending insights and trends over time.",
+          ],
+        },
+        {
+          title: "Information architecture",
+          content: [
+            "The app is organised around a home screen with an expenses card, send and receive money, bills and a profile, plus a navigation bar for home, transaction history and coupons. Onboarding goes from the splash screen through login or sign-up and OTP to setting an app lock.",
+          ],
+          images: [
+            "/images/projects/wallet-genz/ia-app.jpg",
+            "/images/projects/wallet-genz/ia-onboarding.jpg",
+          ],
+        },
+        {
+          title: "Wireframes",
+          content: [
+            "Paper sketches of onboarding, app lock, home, profile, expenses, transactions and coupons, followed by the send-money flow from choosing a method to the success screen.",
+          ],
+          images: [
+            "/images/projects/wallet-genz/wireframes-1.png",
+            "/images/projects/wallet-genz/wireframes-2.png",
+          ],
+        },
+        {
+          title: "Home and sending money",
+          content: [
+            "The home screen leads with a “Know your money” card showing this month’s expenses and the most-spent category, followed by send, receive and pay bills, and frequent transactions. Money can be sent by mobile number, QR scan, card or bank transfer.",
+          ],
+          images: [
+            "/images/projects/wallet-genz/home.png",
+            "/images/projects/wallet-genz/send-mobile.png",
+            "/images/projects/wallet-genz/send-qr.png",
+          ],
+        },
+        {
+          title: "Payment",
+          content: [
+            "Enter the amount, confirm the account it’s sent from, and follow the payment through processing to a success screen with the transaction time, ID and a share option.",
+          ],
+          images: [
+            "/images/projects/wallet-genz/payment.png",
+            "/images/projects/wallet-genz/sending.png",
+            "/images/projects/wallet-genz/success.png",
+          ],
+        },
+        {
+          title: "Transactions and expenses",
+          content: [
+            "Transactions are grouped by day. The expenses screen breaks spending down by category for the week, month or year, compares it with the previous period and highlights where most of the money goes.",
+          ],
+          images: [
+            "/images/projects/wallet-genz/transactions.png",
+            "/images/projects/wallet-genz/expenses.png",
+          ],
+        },
+        {
+          title: "How to measure success?",
+          content: [
+            "To consider this solution a success, I would agree quantitative targets with the Product Manager for these questions:",
+            "Task success rate: how many users successfully complete transactions with the app?",
+            "Engagement: how often do users pay with the app, and how often do they explore their expense history and insights?",
+            "Conversion: what percentage of users visit the insights page?",
+            "Net promoter score: how many users recommend the app on social media?",
+          ],
+        },
+        {
+          title: "References",
+          content: [],
+          links: [
+            { label: "GWI: What Gen Z really think", href: "https://blog.gwi.com/chart-of-the-week/what-gen-z-really-think/" },
+            { label: "Deloitte Australia: Millennial Survey", href: "https://www2.deloitte.com/au/en/pages/about-deloitte/articles/millennial-survey.html" },
+            { label: "Illustrations: Streamline, Brooklyn set", href: "https://app.streamlinehq.com/illustrations/illustrations-brooklyn" },
+          ],
+        },
+      ],
+    },
   },
 ];
 

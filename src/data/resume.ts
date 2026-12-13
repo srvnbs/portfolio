@@ -27,7 +27,7 @@ export const products: Product[] = [
       'Lets borrowers track loans, view repayment schedules and get reminders before due dates.',
     outcome: 'Designed to reduce collection fraud.',
     details: [
-      'Ran field visits, user and stakeholder interviews, UI design, prototyping and developer handoff through a component library.',
+      'Conducted field visits and user and stakeholder interviews; designed the UI, prototyped solutions and managed developer handoff through the component library.',
     ],
   },
   {
@@ -37,8 +37,8 @@ export const products: Product[] = [
     summary: 'Field app for loan officers at microfinance organisations.',
     outcome: 'Improved loan officer productivity by 30%.',
     details: [
-      'Ran user interviews, UI design, prototyping and handoff through a component library.',
-      'Led product management for a period to ship the MVP, working closely with founders, CXOs and operations.',
+      'Conducted user interviews; designed the UI, prototyped solutions and managed handoff through the component library.',
+      'Temporarily led product management to ship the MVP, working closely with founders, CXOs and operations.',
     ],
   },
   {
@@ -68,13 +68,13 @@ export const products: Product[] = [
   {
     name: 'Loan Origination System',
     url: 'https://m2pfintech.com/loan-origination-system/',
-    summary: 'Portal to verify onboarding borrowers, offer suitable loans and disburse them.',
+    summary: 'Portal for verifying borrowers during onboarding, providing suitable offers and disbursing loans.',
   },
   {
     name: 'Gold Loans Portal',
     url: 'https://m2pfintech.com/loan-origination-system/gold-loan/',
     summary:
-      'Back-office web portal for gold loan management; the first step towards a platform for all loan types.',
+      'Back-office web portal for managing gold loans; the first step towards a platform supporting all loan types.',
   },
   {
     name: 'Micro Finance Back Office Portal',

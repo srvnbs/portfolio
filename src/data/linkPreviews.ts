@@ -30,4 +30,16 @@ export const linkPreviews: Record<string, LinkPreview> = {
     title: 'Gold Loan Origination System · M2P Fintech',
     description: 'Automates gold valuation, loan approvals and compliance for gold lending.',
   },
+  'https://blog.gwi.com/chart-of-the-week/what-gen-z-really-think/': {
+    title: 'What Gen Z really think · GWI',
+    description: 'GWI chart of the week on Gen Z attitudes and behaviour.',
+  },
+  'https://www2.deloitte.com/au/en/pages/about-deloitte/articles/millennial-survey.html': {
+    title: 'Millennial and Gen Z Survey · Deloitte Australia',
+    description: 'Deloitte’s annual survey of millennials and Gen Z on work, money and society.',
+  },
+  'https://app.streamlinehq.com/illustrations/illustrations-brooklyn': {
+    title: 'Brooklyn illustrations · Streamline',
+    description: 'A hand-drawn illustration set from Streamline.',
+  },
 };
