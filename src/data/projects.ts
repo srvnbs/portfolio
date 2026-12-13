@@ -206,8 +206,3 @@ export const archivedProjects: Project[] = [
 ];
 
 export const projects = visibleProjects;
-
-/** Projects highlighted on the home page, in display order. */
-export const featuredProjects: Project[] = ["kirana-points", "habit-box", "wallet-genz"]
-  .map((id) => visibleProjects.find((p) => p.id === id))
-  .filter((p): p is Project => Boolean(p));

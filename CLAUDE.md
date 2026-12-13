@@ -40,7 +40,7 @@ Dark mode lives in `src/components/Layout.tsx`, not in pages. It exposes `useThe
 
 ### Project / case-study content
 
-`src/data/projects.ts` is the content source: `visibleProjects` (shown; also exported as `projects`) and `archivedProjects` (hidden). Each `Project` may have a `caseStudy` with sections of paragraphs + image paths. `featuredProjects` (an ordered list of ids at the bottom of the file) picks the cards shown on the home page. Images are served from `public/images/projects/<id>/` and referenced by absolute paths (`/images/...`). Company logos are in `public/images/company-logos/`.
+`src/data/projects.ts` is the content source: `visibleProjects` (shown; also exported as `projects`) and `archivedProjects` (hidden). Each `Project` may have a `caseStudy` with sections of paragraphs + image paths. Images are served from `public/images/projects/<id>/` and referenced by absolute paths (`/images/...`). Company logos are in `public/images/company-logos/`.
 
 ### Page titles and SEO
 
