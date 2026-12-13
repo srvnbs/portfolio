@@ -69,19 +69,28 @@ export default function App() {
             <motion.h1
               data-wf="headline"
               {...fadeUp(0.1)}
-              className="page-title mb-4 leading-[1.1] text-display"
+              className="page-title mb-3 leading-[1.1] text-display text-balance"
               style={{ color: theme.text }}
             >
-              Hello, I'm Sai.
+              Designing for both sides of the counter.
             </motion.h1>
 
             <motion.div {...fadeUp(0.15)} className="max-w-[750px] mx-auto text-center">
               <p data-wf="subline" className="text-lead" style={{ color: theme.textSecondary }}>
-                Senior Product Designer at <PreviewLink href="https://www.breadfinancial.com/" className="inline-block">Bread Financial</PreviewLink>, Bengaluru.
+                Consumer products, and the business tools behind them.
+              </p>
+              <p className="text-small mt-6 text-balance" style={{ color: theme.textSecondary }}>
+                I'm Sai, a Senior Product Designer with six years of experience.
+              </p>
+              <p data-wf="facts" className="text-small mt-1" style={{ color: theme.textSecondary }}>
+                Now at{' '}
+                <PreviewLink href="https://www.breadfinancial.com/" className="inline-block">Bread Financial</PreviewLink>
+                <span className="sr-only">,</span>{' '}
+                <span className="whitespace-nowrap ml-1"><span aria-hidden="true">📍</span> Bengaluru, India</span>
               </p>
             </motion.div>
 
-            <motion.div {...fadeUp(0.2)} className="mt-10">
+            <motion.div {...fadeUp(0.2)} className="mt-9">
               <PillButton data-wf="cta" to="/work" icon={<ArrowRight className="w-4 h-4" />}>
                 Explore my work
               </PillButton>

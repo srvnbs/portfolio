@@ -38,7 +38,7 @@ function notesFor(pathname: string): Note[] {
   if (pathname === '/') {
     return [
       { target: 'photo', side: 'right', text: 'Triple-tap me again to leave the wireframe, or use the switch at the top right.' },
-      { target: 'headline', side: 'left', text: 'Display type: Merriweather at 56px, the only serif on the page, for a warm first hello.' },
+      { target: 'headline', side: 'left', text: 'Display type: Merriweather at 56px, the only serif on the page. A point of view first; the name follows.' },
       { target: 'cta', side: 'right', text: 'One primary action per page, and the only filled button.' },
     ];
   }
@@ -77,7 +77,7 @@ function specsFor(pathname: string): Spec[] {
     return [
       { from: 'photo', to: 'headline', at: 'center' },
       { from: 'headline', to: 'subline', at: 'center' },
-      { from: 'subline', to: 'cta', at: 'center' },
+      { from: 'facts', to: 'cta', at: 'center' },
     ];
   }
   if (pathname === '/work') {
