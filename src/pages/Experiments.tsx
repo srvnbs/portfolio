@@ -1,9 +1,8 @@
-import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { useTheme } from '../components/Layout';
-import { SITE_NAME } from '../hooks/usePageTitle';
+import { usePageTitle } from '../hooks/usePageTitle';
 
 const experiments = [
   {
@@ -55,21 +54,19 @@ const experiments = [
 export default function Experiments() {
   const { theme } = useTheme();
 
-  useEffect(() => {
-    document.title = `Experiments – ${SITE_NAME}`;
-  }, []);
+  usePageTitle('Experiments');
 
   return (
     <div className="max-w-2xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-32 sm:pb-36">
       <motion.h1
-        className="page-title text-3xl mb-2"
+        className="page-title text-title mb-2"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
       >
         Experiments
       </motion.h1>
       <motion.p
-        className="mb-10"
+        className="mb-10 text-body"
         style={{ color: theme.textMuted }}
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -102,8 +99,8 @@ export default function Experiments() {
                 {exp.icon}
               </div>
               <div className="flex-1">
-                <h2 className="text-lg font-semibold">{exp.title}</h2>
-                <p className="text-sm" style={{ color: theme.textMuted }}>
+                <h2 className="text-body font-semibold">{exp.title}</h2>
+                <p className="text-small" style={{ color: theme.textMuted }}>
                   {exp.description}
                 </p>
               </div>

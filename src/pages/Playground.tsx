@@ -1,26 +1,23 @@
-import { useEffect } from 'react';
 import { ArrowRight, CloudRain } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTheme } from '../components/Layout';
-import { SITE_NAME } from '../hooks/usePageTitle';
+import { usePageTitle } from '../hooks/usePageTitle';
 
 export default function Playground() {
   const { theme } = useTheme();
 
-  useEffect(() => {
-    document.title = `Playground – ${SITE_NAME}`;
-  }, []);
+  usePageTitle('Playground');
 
   return (
     <main className="max-w-2xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-32 sm:pb-36">
       <p
-        className="text-xs tracking-[0.18em] uppercase mb-3"
+        className="text-caption tracking-[0.18em] uppercase mb-3"
         style={{ color: theme.textMuted }}
       >
         Local preview
       </p>
-      <h1 className="page-title text-3xl mb-2">Playground</h1>
-      <p className="mb-10" style={{ color: theme.textMuted }}>
+      <h1 className="page-title text-title mb-2">Playground</h1>
+      <p className="mb-10 text-body" style={{ color: theme.textMuted }}>
         Small ideas in progress. This page is available in the local development preview.
       </p>
 
@@ -40,8 +37,8 @@ export default function Playground() {
           <CloudRain className="w-8 h-8" strokeWidth={1.5} />
         </div>
         <div className="flex-1">
-          <h2 className="text-lg font-semibold">Letter Rain</h2>
-          <p className="text-sm" style={{ color: theme.textMuted }}>
+          <h2 className="text-body font-semibold">Letter Rain</h2>
+          <p className="text-small" style={{ color: theme.textMuted }}>
             A poem that scatters into rain and gathers on an umbrella.
           </p>
         </div>

@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
@@ -18,26 +17,6 @@ export default function App() {
   const { theme } = useTheme();
   usePageTitle();
 
-  // Favicon and canonical link. Description, Open Graph, Twitter and JSON-LD
-  // tags are static in index.html so link-preview crawlers (which don't run JS) see them.
-  useEffect(() => {
-    document.documentElement.lang = 'en';
-
-    const setLinkTag = (rel: string, href: string) => {
-      let element = document.querySelector(`link[rel="${rel}"]`) as HTMLLinkElement;
-      if (!element) {
-        element = document.createElement('link');
-        element.rel = rel;
-        document.head.appendChild(element);
-      }
-      element.href = href;
-    };
-
-    setLinkTag('icon', profileImage);
-    setLinkTag('apple-touch-icon', profileImage);
-    setLinkTag('canonical', 'https://saisravan.netlify.app');
-  }, []);
-
   return (
     <div>
       <main className="container mx-auto px-6 sm:px-8 max-w-[1200px] min-h-svh flex flex-col justify-center pt-12 pb-32 sm:pb-36">
@@ -56,14 +35,14 @@ export default function App() {
 
             <motion.h1
               {...fadeUp(0.1)}
-              className="page-title mb-4 leading-[1.1] text-[2.5rem] sm:text-[3rem] md:text-[3.5rem] lg:text-[4rem]"
+              className="page-title mb-4 leading-[1.1] text-display"
               style={{ color: theme.text }}
             >
               Hello, I'm Sai.
             </motion.h1>
 
             <motion.div {...fadeUp(0.15)} className="max-w-[750px] mx-auto text-center">
-              <p className="text-[17px] sm:text-[18px] md:text-[20px]" style={{ color: theme.text }}>
+              <p className="text-lead" style={{ color: theme.text }}>
                 Senior Product Designer at <PreviewLink href="https://www.breadfinancial.com/" className="inline-block">Bread Financial</PreviewLink>, Bengaluru.
               </p>
             </motion.div>
@@ -71,7 +50,7 @@ export default function App() {
             <motion.div {...fadeUp(0.2)} className="mt-10">
               <Link
                 to="/work"
-                className="group inline-flex items-center gap-2 rounded-full px-6 py-3 text-base font-semibold transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4"
+                className="group inline-flex items-center gap-2 rounded-full px-6 py-3 text-body font-semibold transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4"
                 style={{ backgroundColor: theme.primary, color: theme.onPrimary, outlineColor: theme.primary }}
               >
                 View work samples

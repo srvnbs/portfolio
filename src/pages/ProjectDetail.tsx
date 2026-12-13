@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { ArrowLeft, ExternalLink, X } from 'lucide-react';
 import { useTheme } from '../components/Layout';
 import { projects } from '../data/projects';
-import { SITE_NAME } from '../hooks/usePageTitle';
+import { usePageTitle } from '../hooks/usePageTitle';
 
 export default function ProjectDetail() {
   const { id } = useParams<{ id: string }>();
@@ -15,10 +15,9 @@ export default function ProjectDetail() {
   const prevProject = projectIndex > 0 ? projects[projectIndex - 1] : null;
   const nextProject = projectIndex < projects.length - 1 ? projects[projectIndex + 1] : null;
 
+  usePageTitle(project?.title);
+
   useEffect(() => {
-    if (project) {
-      document.title = `${project.title} – ${SITE_NAME}`;
-    }
     window.scrollTo(0, 0);
   }, [project]);
 
@@ -40,7 +39,7 @@ export default function ProjectDetail() {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-32 sm:pb-36">
       <Link
         to="/work"
-        className="inline-flex items-center gap-2 mb-8 text-sm transition-opacity hover:opacity-70"
+        className="inline-flex items-center gap-2 mb-8 text-small transition-opacity hover:opacity-70"
         style={{ color: theme.textMuted }}
       >
         <ArrowLeft className="w-4 h-4" />
@@ -52,8 +51,8 @@ export default function ProjectDetail() {
         animate={{ opacity: 1, y: 0 }}
         className="mb-8"
       >
-        <h1 className="page-title text-2xl sm:text-3xl mb-3">{project.title}</h1>
-        <p className="text-base sm:text-lg" style={{ color: theme.textSecondary }}>{project.description}</p>
+        <h1 className="page-title text-title mb-3">{project.title}</h1>
+        <p className="text-lead" style={{ color: theme.textSecondary }}>{project.description}</p>
       </motion.div>
 
       {!project.caseStudy && (
@@ -93,7 +92,7 @@ export default function ProjectDetail() {
             />
           </div>
 
-          <p className="text-lg mb-10 leading-relaxed" style={{ color: theme.textSecondary }}>
+          <p className="text-lead mb-10" style={{ color: theme.textSecondary }}>
             {project.caseStudy.overview}
           </p>
 
@@ -105,7 +104,7 @@ export default function ProjectDetail() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 + i * 0.05 }}
               >
-                <h2 className="text-xl font-semibold mb-4">{section.title}</h2>
+                <h2 className="text-heading font-semibold mb-4">{section.title}</h2>
                 <div className="flex flex-col gap-3">
                   {section.content.map((paragraph, j) => (
                     <p key={j} className="leading-relaxed" style={{ color: theme.textSecondary }}>
@@ -139,8 +138,8 @@ export default function ProjectDetail() {
         </motion.div>
       )}
 
-      {/* Projects with an on-site case study don't link out; the rest point to Behance for the full write-up */}
-      {!project.caseStudy && (
+      {/* Only projects flagged in src/data/projects.ts link out to Behance */}
+      {project.showBehanceButton && (
       <motion.div
         className="text-center mb-16"
         initial={{ opacity: 0 }}
@@ -151,11 +150,12 @@ export default function ProjectDetail() {
           href={project.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-lg text-sm font-medium transition-all hover:opacity-80"
-          style={{ backgroundColor: theme.primary, color: theme.onPrimary }}
+          className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-body font-semibold transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4"
+          style={{ backgroundColor: theme.primary, color: theme.onPrimary, outlineColor: theme.primary }}
         >
           View full case study on Behance
-          <ExternalLink className="w-4 h-4" />
+          <ExternalLink className="w-4 h-4" aria-hidden="true" />
+          <span className="sr-only">(opens in a new tab)</span>
         </a>
       </motion.div>
       )}
@@ -173,8 +173,8 @@ export default function ProjectDetail() {
             to={`/work/${prevProject.id}`}
             className="flex flex-col gap-1 transition-opacity hover:opacity-70"
           >
-            <span className="text-xs" style={{ color: theme.textMuted }}>Previous</span>
-            <span className="text-sm font-medium">{prevProject.title}</span>
+            <span className="text-caption" style={{ color: theme.textMuted }}>Previous</span>
+            <span className="text-small font-medium">{prevProject.title}</span>
           </Link>
         ) : <div />}
         {nextProject ? (
@@ -182,8 +182,8 @@ export default function ProjectDetail() {
             to={`/work/${nextProject.id}`}
             className="flex flex-col gap-1 items-end transition-opacity hover:opacity-70"
           >
-            <span className="text-xs" style={{ color: theme.textMuted }}>Next</span>
-            <span className="text-sm font-medium">{nextProject.title}</span>
+            <span className="text-caption" style={{ color: theme.textMuted }}>Next</span>
+            <span className="text-small font-medium">{nextProject.title}</span>
           </Link>
         ) : <div />}
       </motion.div>

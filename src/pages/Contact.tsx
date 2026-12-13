@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Linkedin, Mail, Copy, Check } from 'lucide-react';
 import { useTheme } from '../components/Layout';
-import { SITE_NAME } from '../hooks/usePageTitle';
+import { usePageTitle } from '../hooks/usePageTitle';
 
 const contacts = [
   {
@@ -25,8 +25,9 @@ export default function Contact() {
   const { theme } = useTheme();
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
 
+  usePageTitle('Contact');
+
   useEffect(() => {
-    document.title = `Contact – ${SITE_NAME}`;
     window.scrollTo(0, 0);
   }, []);
 
@@ -53,14 +54,14 @@ export default function Contact() {
   return (
     <div className="max-w-xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-32 sm:pb-36">
       <motion.h1
-        className="page-title text-3xl mb-2"
+        className="page-title text-title mb-2"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
       >
         Contact
       </motion.h1>
       <motion.p
-        className="mb-10"
+        className="mb-10 text-body"
         style={{ color: theme.textMuted }}
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -90,8 +91,8 @@ export default function Contact() {
               <contact.icon className="w-5 h-5" style={{ color: theme.text }} aria-hidden="true" />
             </div>
             <div className="flex-1 min-w-0">
-              <h2 className="font-semibold text-sm">{contact.title}</h2>
-              <p className="text-sm truncate" style={{ color: theme.textMuted }}>
+              <h2 className="text-body font-semibold">{contact.title}</h2>
+              <p className="text-small truncate" style={{ color: theme.textMuted }}>
                 {contact.description}
               </p>
             </div>
@@ -114,7 +115,7 @@ export default function Contact() {
                     style={{ color: theme.text }}
                   >
                     <Check className="w-3.5 h-3.5" style={{ color: theme.primary }} />
-                    <span className="text-xs font-medium">Copied!</span>
+                    <span className="text-caption font-medium">Copied!</span>
                   </motion.span>
                 ) : (
                   <motion.span

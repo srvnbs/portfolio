@@ -63,14 +63,14 @@ export default function Projects() {
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-32 sm:pb-36">
       <motion.h1
-        className="page-title text-3xl mb-2"
+        className="page-title text-title mb-2"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
       >
         Work
       </motion.h1>
       <motion.p
-        className="mb-6 leading-relaxed"
+        className="mb-6 text-body leading-relaxed"
         style={{ color: theme.textMuted }}
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -89,7 +89,7 @@ export default function Projects() {
         <a
           href={RESUME_PDF}
           download="SaiSravan_CV.pdf"
-          className="group inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4"
+          className="group inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-body font-semibold transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4"
           style={{ backgroundColor: theme.primary, color: theme.onPrimary, outlineColor: theme.primary }}
         >
           <Download className="w-4 h-4" aria-hidden="true" />
@@ -100,7 +100,7 @@ export default function Projects() {
 
       {/* Projects */}
       <section aria-labelledby="projects-heading" className="mb-14">
-        <h2 id="projects-heading" className="text-xl font-semibold mb-4">
+        <h2 id="projects-heading" className="text-heading font-semibold mb-4">
           Work samples
         </h2>
         <div className="grid grid-cols-1 gap-6">
@@ -123,8 +123,8 @@ export default function Projects() {
                 <ProjectThumbnail project={project} />
                 <div className="p-4 flex items-start justify-between gap-2">
                   <div>
-                    <h3 className="font-semibold">{project.title}</h3>
-                    <p className="text-sm mt-1" style={{ color: theme.textMuted }}>
+                    <h3 className="text-body font-semibold">{project.title}</h3>
+                    <p className="text-small mt-1" style={{ color: theme.textMuted }}>
                       {project.description}
                     </p>
                   </div>
@@ -148,7 +148,7 @@ export default function Projects() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
       >
-        <h2 id="experience-heading" className="text-xl font-semibold mb-4">
+        <h2 id="experience-heading" className="text-heading font-semibold mb-4">
           Experience
         </h2>
         <div className="relative">
@@ -188,12 +188,12 @@ export default function Projects() {
                   )}
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-                      <h3 className="text-[15px] font-semibold leading-6">
+                      <h3 className="text-body font-semibold leading-6">
                         {job.url ? <PreviewLink href={job.url}>{job.company}</PreviewLink> : job.company}
                       </h3>
                       {/* Multi-role companies show dates per role instead of an overall span */}
                       {!multiRole && (
-                        <p className="text-[13px] leading-5 whitespace-nowrap" style={{ color: theme.textMuted }}>
+                        <p className="text-caption leading-5 whitespace-nowrap" style={{ color: theme.textMuted }}>
                           {job.dates}
                         </p>
                       )}
@@ -203,17 +203,17 @@ export default function Projects() {
                         {job.roles.map((role) => (
                           <li
                             key={role.title}
-                            className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between sm:gap-4 text-sm leading-5"
+                            className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between sm:gap-4 text-small leading-5"
                           >
                             <span style={{ color: theme.textSecondary }}>{role.title}</span>
-                            <span className="text-[13px] whitespace-nowrap" style={{ color: theme.textMuted }}>
+                            <span className="text-caption whitespace-nowrap" style={{ color: theme.textMuted }}>
                               {role.dates}
                             </span>
                           </li>
                         ))}
                       </ul>
                     ) : (
-                      <p className="text-sm leading-5" style={{ color: theme.textSecondary }}>
+                      <p className="text-small leading-5" style={{ color: theme.textSecondary }}>
                         {job.roles[0].title}
                       </p>
                     )}
@@ -228,7 +228,7 @@ export default function Projects() {
 
       {/* Products designed */}
       <section aria-labelledby="products-heading" className="mb-14">
-        <h2 id="products-heading" className="text-xl font-semibold mb-4">
+        <h2 id="products-heading" className="text-heading font-semibold mb-4">
           Products designed
         </h2>
         <ol className="space-y-5">
@@ -237,13 +237,13 @@ export default function Projects() {
               {/* Visual number; the <ol> already gives screen readers the position */}
               <span
                 aria-hidden="true"
-                className="text-[15px] leading-6 tabular-nums"
+                className="text-body leading-6 tabular-nums"
                 style={{ color: theme.textMuted }}
               >
                 {i + 1}.
               </span>
               <div>
-              <h3 className="text-[15px] font-semibold leading-6">
+              <h3 className="text-body font-semibold leading-6">
                 {product.url ? (
                   <PreviewLink href={product.url}>
                     {product.name}
@@ -255,9 +255,9 @@ export default function Projects() {
                   <span className="font-normal" style={{ color: theme.textMuted }}> · {product.platform}</span>
                 )}
               </h3>
-              <p className="text-sm leading-relaxed" style={{ color: theme.textSecondary }}>{product.summary}</p>
+              <p className="text-small leading-relaxed" style={{ color: theme.textSecondary }}>{product.summary}</p>
               {(product.outcome || product.details) && (
-                <ul className="mt-1.5 space-y-1 list-disc pl-5 text-sm leading-relaxed" style={{ color: theme.textMuted }}>
+                <ul className="mt-1.5 space-y-1 list-disc pl-5 text-small leading-relaxed" style={{ color: theme.textMuted }}>
                   {product.outcome && (
                     <li className="font-semibold" style={{ color: theme.text }}>{product.outcome}</li>
                   )}
@@ -272,14 +272,14 @@ export default function Projects() {
 
       {/* Skills */}
       <section aria-labelledby="skills-heading">
-        <h2 id="skills-heading" className="text-xl font-semibold mb-4">
+        <h2 id="skills-heading" className="text-heading font-semibold mb-4">
           Skills
         </h2>
         <dl className="space-y-3">
           {skills.map(([group, items]) => (
             <div key={group} className="grid gap-0.5 sm:grid-cols-[180px_1fr] sm:gap-6">
-              <dt className="text-[15px] font-semibold leading-6">{group}</dt>
-              <dd className="text-sm leading-6" style={{ color: theme.textSecondary }}>{items.join(' · ')}</dd>
+              <dt className="text-body font-semibold leading-6">{group}</dt>
+              <dd className="text-small leading-6" style={{ color: theme.textSecondary }}>{items.join(' · ')}</dd>
             </div>
           ))}
         </dl>
@@ -290,7 +290,7 @@ export default function Projects() {
         <a
           href={RESUME_PDF}
           download="SaiSravan_CV.pdf"
-          className="group inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4"
+          className="group inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-body font-semibold transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4"
           style={{ backgroundColor: theme.primary, color: theme.onPrimary, outlineColor: theme.primary }}
         >
           <Download className="w-4 h-4" aria-hidden="true" />

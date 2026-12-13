@@ -16,6 +16,8 @@ export type Project = {
   title: string;
   description: string;
   url: string;
+  /** Show the "View full case study on Behance" button on the project page */
+  showBehanceButton?: boolean;
   image: string;
   /** One-line result shown on the home page's featured cards. */
   outcome?: string;
@@ -162,6 +164,7 @@ export const visibleProjects: Project[] = [
     title: "A Wallet for Gen Z",
     description: "A modern digital wallet tailored for Generation Z users.",
     url: "https://www.behance.net/gallery/168678339/Wallet-for-Gen-Z",
+    showBehanceButton: true,
     image: "/images/projects/wallet-genz.jpg",
     outcome: "Reimagined the everyday digital wallet around how Gen Z users spend and save.",
   },

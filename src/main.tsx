@@ -20,9 +20,9 @@ const Projects = lazy(() => import("./pages/Projects.tsx"));
 const ProjectDetail = lazy(() => import("./pages/ProjectDetail.tsx"));
 const Contact = lazy(() => import("./pages/Contact.tsx"));
 
-const LazyFallback = () => (
-  <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: '#1a1612', color: '#fff' }}>Loading...</div>
-);
+// Lazy pages usually load in a split second: show an empty screen on the Layout's
+// themed background rather than a flash of loading text.
+const LazyFallback = () => <div className="min-h-screen" aria-busy="true" />;
 
 createRoot(document.getElementById("root")!).render(
   <BrowserRouter>

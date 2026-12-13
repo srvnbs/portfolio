@@ -20,7 +20,7 @@ function NavItem({ to, label, icon: Icon, active }: {
       to={to}
       aria-label={label}
       aria-current={active ? 'page' : undefined}
-      className="h-11 min-w-11 flex items-center justify-center rounded-full text-sm font-semibold whitespace-nowrap transition-colors duration-200 hover:bg-[var(--hover)] focus-visible:outline-2 focus-visible:outline-offset-2"
+      className="h-11 min-w-11 flex items-center justify-center rounded-full text-small font-semibold whitespace-nowrap transition-colors duration-200 hover:bg-[var(--hover)] focus-visible:outline-2 focus-visible:outline-offset-2"
       style={{
         color: theme.text,
         backgroundColor: active ? `color-mix(in srgb, ${theme.primary} 14%, transparent)` : undefined,

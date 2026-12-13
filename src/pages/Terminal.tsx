@@ -1,23 +1,20 @@
-import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { ArrowLeft } from 'lucide-react';
 import { useTheme } from '../components/Layout';
 import { TerminalGlitchCanvas } from '../components/terminal/TerminalGlitchCanvas';
-import { SITE_NAME } from '../hooks/usePageTitle';
+import { usePageTitle } from '../hooks/usePageTitle';
 
 export default function Terminal() {
   const { theme } = useTheme();
 
-  useEffect(() => {
-    document.title = `Terminal – ${SITE_NAME}`;
-  }, []);
+  usePageTitle('Terminal');
 
   return (
     <div className="max-w-3xl mx-auto px-6 py-16">
       <Link
         to="/experiments"
-        className="inline-flex items-center gap-2 mb-12 text-sm transition-opacity hover:opacity-70"
+        className="inline-flex items-center gap-2 mb-12 text-small transition-opacity hover:opacity-70"
         style={{ color: theme.textMuted }}
       >
         <ArrowLeft className="w-4 h-4" />
@@ -25,14 +22,14 @@ export default function Terminal() {
       </Link>
 
       <motion.h1
-        className="page-title text-3xl mb-2"
+        className="page-title text-title mb-2"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
       >
         Terminal
       </motion.h1>
       <motion.p
-        className="mb-8"
+        className="mb-8 text-body"
         style={{ color: theme.textMuted }}
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}

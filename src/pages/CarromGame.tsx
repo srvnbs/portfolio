@@ -8,6 +8,7 @@ import { calculateAIShot } from '@/utils/carrom-ai';
 import { toast } from 'sonner';
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
+import { usePageTitle } from '@/hooks/usePageTitle';
 
 // Helper function to check if two pieces overlap
 function checkOverlap(piece1: Piece, piece2: Piece): boolean {
@@ -107,6 +108,7 @@ function findNonOverlappingBaselinePosition(pieces: Piece[], baselineY: number, 
 }
 
 export default function CarromGame() {
+  usePageTitle('Carroms');
   const [gameState, setGameState] = useState<GameState>(initializeGame());
   const [showRules, setShowRules] = useState(false);
   const [controls, setControls] = useState<Controls>({
@@ -762,7 +764,7 @@ export default function CarromGame() {
       backgroundSize: '100% 100%, 100% 100%, 100% 100%, 80px 80px, 80px 80px, 100% 100%',
       boxShadow: 'inset 0 0 200px rgba(0,0,0,0.7), inset 0 0 100px rgba(0,0,0,0.5)',
     }}>
-      <Link to="/experiments" className="fixed top-6 left-6 z-50 flex items-center gap-2 text-white/70 hover:text-white transition-colors text-sm">
+      <Link to="/experiments" className="fixed top-6 left-6 z-50 flex items-center gap-2 text-white/70 hover:text-white transition-colors text-small">
         <ArrowLeft className="w-4 h-4" />
         Back to Experiments
       </Link>

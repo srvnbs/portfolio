@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo, useCallback, createContext, useContext } from 'react';
 import { flushSync } from 'react-dom';
+import { useLocation } from 'react-router-dom';
 import { BottomNav } from './BottomNav';
 import { CursorTrail } from './CursorTrail';
 
@@ -25,9 +26,32 @@ type ViewTransitionDocument = Document & {
 };
 
 const ThemeContext = createContext<ThemeContextType>(null!);
+
+const SITE_URL = 'https://saisravan.netlify.app';
+
+/**
+ * Keeps <link rel="canonical"> pointing at the current page (without query or
+ * trailing slash). Not static in index.html: Netlify serves that file for every
+ * route, so a static tag would claim every page is the home page.
+ */
+function useCanonicalLink() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    let link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!link) {
+      link = document.createElement('link');
+      link.rel = 'canonical';
+      document.head.appendChild(link);
+    }
+    const path = pathname === '/' ? '' : pathname.replace(/\/+$/, '');
+    link.href = SITE_URL + path;
+  }, [pathname]);
+}
 export const useTheme = () => useContext(ThemeContext);
 
 export function Layout({ children }: { children: React.ReactNode }) {
+  useCanonicalLink();
+
   // A saved choice wins; otherwise follow the system setting. Read synchronously
   // so the first render already has the right theme (index.html sets the
   // `.dark` class even earlier, before React loads).

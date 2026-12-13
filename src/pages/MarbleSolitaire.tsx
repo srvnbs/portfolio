@@ -5,7 +5,7 @@ import { Button } from '../components/ui/button';
 import { RotateCcw, Trophy, XCircle, Undo, Lightbulb, ArrowLeft } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import confetti from 'canvas-confetti';
-import { SITE_NAME } from '../hooks/usePageTitle';
+import { usePageTitle } from '../hooks/usePageTitle';
 
 export default function MarbleSolitaire() {
   const getInitialBoard = () => {
@@ -42,9 +42,7 @@ export default function MarbleSolitaire() {
   const animationIdRef = useRef(0);
   const [showHighScoreText, setShowHighScoreText] = useState(false);
 
-  useEffect(() => {
-    document.title = `Marble Solitaire – ${SITE_NAME}`;
-  }, []);
+  usePageTitle('Marble Solitaire');
 
   const positions = [
     [0, 1, 2],
@@ -312,7 +310,7 @@ export default function MarbleSolitaire() {
       {/* Back link */}
       <Link
         to="/experiments"
-        className="fixed top-6 left-6 z-50 flex items-center gap-2 text-[#6B4423]/70 hover:text-[#6B4423] transition-colors text-sm"
+        className="fixed top-6 left-6 z-50 flex items-center gap-2 text-[#6B4423]/70 hover:text-[#6B4423] transition-colors text-small"
       >
         <ArrowLeft className="w-4 h-4" />
         Back to Experiments
