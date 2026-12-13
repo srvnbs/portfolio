@@ -29,6 +29,7 @@ export function PillButton({ children, icon, to, href, download, external, class
   const { theme } = useTheme();
   const props = {
     ...rest,
+    'data-wf-component': 'PillButton', // its name label in wireframe mode
     className: `group inline-flex items-center gap-3 rounded-full pl-6 pr-2 py-2 text-body font-semibold transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 ${className ?? ''}`,
     style: { backgroundColor: theme.text, color: theme.bg, outlineColor: theme.text },
   };

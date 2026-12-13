@@ -417,23 +417,34 @@ html {
 }
 
 /* Wireframe mode (easter egg: triple-tap the home photo; see Layout.tsx).
-   Figma's outline mode on plain blue: every fill, shadow and colour is
-   removed and each layer is drawn as a thin white outline, text as hollow
-   glyphs and images as crossed-out frames. White only. The overlay (title
-   block, measurements) is drawn normally. */
+   Figma's outline mode on plain blue, white only. Every fill and shadow goes.
+   Readability: text stays solid white; only display titles (30px and up) are
+   hollow outlines, since outlined small text turns to fuzz. Hierarchy, as in
+   Figma's layers: real objects (cards, buttons, images, components) get a solid
+   outline, groups (sections, lists) a dashed one set slightly outside, and
+   plain text and wrappers none. Images become crossed-out frames, except the
+   home photo, which is printed as a cyanotype (blueprint photography). The
+   overlay (title block, notes, redlines) is drawn normally. */
 .wireframe-mode *:not(.wireframe-overlay, .wireframe-overlay *) {
   background-color: transparent !important;
   background-image: none !important;
   box-shadow: none !important;
   text-shadow: none !important;
   border-color: rgba(255, 255, 255, 0.85) !important;
+  color: #ffffff !important;
+}
+.wireframe-mode :is(.page-title, .text-display, .text-title):not(.wireframe-overlay *) {
   color: transparent !important;
-  -webkit-text-stroke: 0.6px #ffffff;
-  outline: 1px solid rgba(255, 255, 255, 0.35);
+  -webkit-text-stroke: 1px #ffffff;
+}
+.wireframe-mode
+  :is(button, input, textarea, select, article, [data-wf-component], [class*='rounded-full'], [class*='rounded-lg'], [class*='rounded-xl'], [class*='rounded-2xl']):not(.wireframe-overlay *) {
+  outline: 1px solid rgba(255, 255, 255, 0.85);
   outline-offset: -1px;
 }
-.wireframe-mode :is(h1, h2, h3):not(.wireframe-overlay *) {
-  -webkit-text-stroke-width: 1px;
+.wireframe-mode :is(section, ul, ol, form, [data-wf-group]):not(.wireframe-overlay *) {
+  outline: 1px dashed rgba(255, 255, 255, 0.45);
+  outline-offset: 8px;
 }
 .wireframe-mode svg:not(.wireframe-overlay *),
 .wireframe-mode svg *:not(.wireframe-overlay *) {
@@ -448,6 +459,26 @@ html {
     linear-gradient(to top right, transparent calc(50% - 0.5px), rgba(255, 255, 255, 0.6) 50%, transparent calc(50% + 0.5px)),
     linear-gradient(to bottom right, transparent calc(50% - 0.5px), rgba(255, 255, 255, 0.6) 50%, transparent calc(50% + 0.5px)) !important;
   outline: 1px solid #ffffff;
+}
+/* Home photo as a cyanotype: the lit shot in greyscale, screened onto the blue,
+   so shadows go blue and highlights white */
+.wireframe-mode .profile-photo:not(.wireframe-overlay *) {
+  background-color: #0b4f8a !important;
+  outline: 1px solid #ffffff;
+  outline-offset: 4px;
+}
+.wireframe-mode .profile-photo img {
+  object-position: 50% 50%;
+  background-image: none !important;
+  outline: none;
+  filter: grayscale(1) contrast(1.3) brightness(1.08);
+  mix-blend-mode: screen;
+}
+.wireframe-mode .profile-photo .profile-photo-lit {
+  opacity: 1;
+}
+.wireframe-mode .profile-photo .profile-photo-dark {
+  opacity: 0;
 }
 .wireframe-mode :focus-visible {
   outline: 2px solid #ffffff !important;

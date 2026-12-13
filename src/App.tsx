@@ -44,7 +44,7 @@ export default function App() {
                 onClick={onPhotoTap}
                 whileTap={{ scale: 0.96 }}
                 data-lights={darkMode ? 'off' : 'on'}
-                className="profile-photo relative w-[100px] h-[100px] sm:w-[120px] sm:h-[120px] md:w-[150px] md:h-[150px] mx-auto rounded-full overflow-hidden select-none touch-manipulation"
+                className="profile-photo relative w-[120px] h-[120px] sm:w-[150px] sm:h-[150px] md:w-[184px] md:h-[184px] mx-auto rounded-full overflow-hidden select-none touch-manipulation"
               >
                 {/* Lights down for dark mode: the dark shot sits underneath and the lit one
                     hides on top (globals.css, .profile-photo). They line up exactly, so the
@@ -76,7 +76,7 @@ export default function App() {
             </motion.h1>
 
             <motion.div {...fadeUp(0.15)} className="max-w-[750px] mx-auto text-center">
-              <p className="text-lead" style={{ color: theme.text }}>
+              <p data-wf="subline" className="text-lead" style={{ color: theme.textSecondary }}>
                 Senior Product Designer at <PreviewLink href="https://www.breadfinancial.com/" className="inline-block">Bread Financial</PreviewLink>, Bengaluru.
               </p>
             </motion.div>

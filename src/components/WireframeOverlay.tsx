@@ -6,12 +6,17 @@ import { PenTrail } from './PenTrail';
 type Box = { x: number; y: number; w: number; h: number };
 type Note = { target: string; side: 'left' | 'right'; text: string };
 type PlacedNote = Note & { n: number; y: number; lineFrom: number; lineTo: number; noteX: number };
+/** A spacing redline between two `data-wf` elements, drawn down the middle (centred pages) or in the left margin */
+type Spec = { from: string; to: string; at: 'center' | 'left' };
+type PlacedSpec = { key: string; x: number; top: number; h: number; at: Spec['at'] };
+type Label = { key: string; name: string; x: number; y: number };
 
 const INK = '#ffffff';
 const PAPER = '#0b4f8a';
 const RULER = 22;
 const NOTE_W = 220;
 const NOTE_GAP = 40; // from the ruler / window edge to a note
+const SPEC_INSET = 32; // a left redline sits this far outside its column, clear of note markers
 
 const SHEETS: [string, string][] = [
   ['/work', 'Work'],
@@ -33,8 +38,15 @@ function notesFor(pathname: string): Note[] {
   if (pathname === '/') {
     return [
       { target: 'photo', side: 'right', text: 'Triple-tap me again to leave the wireframe, or use the switch at the top right.' },
-      { target: 'headline', side: 'left', text: 'Display type: Merriweather at 56px. A serif adds warmth to a fintech portfolio.' },
+      { target: 'headline', side: 'left', text: 'Display type: Merriweather at 56px, the only serif on the page, for a warm first hello.' },
       { target: 'cta', side: 'right', text: 'One primary action per page, and the only filled button.' },
+    ];
+  }
+  if (pathname === '/work') {
+    return [
+      { target: 'work-intro', side: 'right', text: 'Intro in the body grey, so the title leads. It names consumer and B2B work on purpose.' },
+      { target: 'work-resume', side: 'right', text: 'Resume up top for recruiters, and again at the end of the page.' },
+      { target: 'work-samples', side: 'right', text: 'Case studies first, newest at the top. Experience and skills follow.' },
     ];
   }
   if (/^\/work\/[^/]+$/.test(pathname)) {
@@ -44,14 +56,64 @@ function notesFor(pathname: string): Note[] {
       { target: 'project-date', side: 'left', text: 'Date: 13px and muted, the lowest priority on the page.' },
     ];
   }
+  if (pathname === '/experiments') {
+    return [
+      { target: 'exp-intro', side: 'right', text: 'Muted intro: these are side projects, so the page stays quiet.' },
+      { target: 'exp-card', side: 'right', text: 'One card per experiment: icon, name and a line. The whole card is the link.' },
+    ];
+  }
+  if (pathname === '/contact') {
+    return [
+      { target: 'contact-intro', side: 'right', text: 'One sentence names the best channel before listing them all.' },
+      { target: 'contact-card', side: 'right', text: 'Cards stay still: only the copy button and the arrow act, so nothing opens by accident.' },
+    ];
+  }
+  return [];
+}
+
+/** Spacing redlines per page, as in a handoff file */
+function specsFor(pathname: string): Spec[] {
+  if (pathname === '/') {
+    return [
+      { from: 'photo', to: 'headline', at: 'center' },
+      { from: 'headline', to: 'subline', at: 'center' },
+      { from: 'subline', to: 'cta', at: 'center' },
+    ];
+  }
+  if (pathname === '/work') {
+    return [
+      { from: 'work-title', to: 'work-intro', at: 'left' },
+      { from: 'work-intro', to: 'work-resume', at: 'left' },
+      { from: 'work-resume', to: 'work-samples', at: 'left' },
+    ];
+  }
+  if (/^\/work\/[^/]+$/.test(pathname)) {
+    return [
+      { from: 'project-title', to: 'project-summary', at: 'left' },
+      { from: 'project-summary', to: 'project-date', at: 'left' },
+    ];
+  }
+  if (pathname === '/experiments') {
+    return [
+      { from: 'exp-title', to: 'exp-intro', at: 'left' },
+      { from: 'exp-intro', to: 'exp-card', at: 'left' },
+    ];
+  }
+  if (pathname === '/contact') {
+    return [
+      { from: 'contact-title', to: 'contact-intro', at: 'left' },
+      { from: 'contact-intro', to: 'contact-card', at: 'left' },
+    ];
+  }
   return [];
 }
 
 /**
  * Wireframe mode extras, drawn over the page (see Layout's `wireframe`), like a
  * Figma file: rulers on the top and left edges, a frame label with the page and
- * window size, numbered designer annotations in the margins, a pen-tool trail
- * (PenTrail), a title block with
+ * window size, numbered designer annotations in the margins (`notesFor`), spacing
+ * redlines between key elements (`specsFor`), the name of each component marked
+ * `data-wf-component` above it, a pen-tool trail (PenTrail), a title block with
  * the switch back to the normal site, and on hover-capable devices a dashed
  * measuring box with width × height around whatever the pointer is on.
  * Keeps its per-frame state here so pointer movement never re-renders pages.
@@ -63,6 +125,14 @@ export function WireframeOverlay() {
   const [pointer, setPointer] = useState<{ x: number; y: number } | null>(null);
   const [view, setView] = useState({ w: window.innerWidth, h: window.innerHeight, scrollY: window.scrollY });
   const [notes, setNotes] = useState<PlacedNote[]>([]);
+  const [specs, setSpecs] = useState<PlacedSpec[]>([]);
+  const [labels, setLabels] = useState<Label[]>([]);
+  // Pages fade and slide in after a route change: measure again once they settle
+  const [settled, setSettled] = useState(0);
+  useEffect(() => {
+    const t = window.setTimeout(() => setSettled(n => n + 1), 800);
+    return () => window.clearTimeout(t);
+  }, [pathname]);
   const frame = useRef(0);
 
   // Pointer: measuring box and ruler markers (hover-capable devices only)
@@ -132,7 +202,30 @@ export function WireframeOverlay() {
       placed.push({ ...note, n: placed.length + 1, y, lineFrom, lineTo, noteX });
     });
     setNotes(placed);
-  }, [pathname, view]);
+
+    const visible = (top: number, bottom: number) => top > RULER + 36 && bottom < view.h - 8;
+
+    const placedSpecs: PlacedSpec[] = [];
+    specsFor(pathname).forEach(spec => {
+      const a = document.querySelector(`[data-wf="${spec.from}"]`)?.getBoundingClientRect();
+      const b = document.querySelector(`[data-wf="${spec.to}"]`)?.getBoundingClientRect();
+      if (!a || !b) return;
+      const h = Math.round(b.top - a.bottom);
+      if (h < 4 || !visible(a.bottom, b.top)) return;
+      const x = spec.at === 'center' ? Math.round(b.left + b.width / 2) : Math.round(Math.min(a.left, b.left) - SPEC_INSET);
+      if (x < RULER + 8) return;
+      placedSpecs.push({ key: `${spec.from}-${spec.to}`, x, top: a.bottom, h, at: spec.at });
+    });
+    setSpecs(placedSpecs);
+
+    const placedLabels: Label[] = [];
+    document.querySelectorAll<HTMLElement>('[data-wf-component]').forEach((el, i) => {
+      const r = el.getBoundingClientRect();
+      if (!r.width || !visible(r.top - 20, r.top)) return;
+      placedLabels.push({ key: `${i}`, name: el.dataset.wfComponent ?? '', x: r.left, y: r.top });
+    });
+    setLabels(placedLabels);
+  }, [pathname, view, settled]);
 
   // Ruler labels every 100px: page coordinates down the side, window coordinates across
   const topLabels = Array.from({ length: Math.ceil(view.w / 100) }, (_, i) => i * 100).filter(x => x > 0);
@@ -168,6 +261,31 @@ export function WireframeOverlay() {
             </span>
           </>
         )}
+
+        {/* Spacing redlines: the gap in px, with end caps, like a handoff spec */}
+        {specs.map(spec => (
+          <div key={spec.key}>
+            <div className="fixed" style={{ left: spec.x, top: spec.top, height: spec.h, borderLeft: `1px solid ${INK}` }} />
+            <div className="fixed" style={{ left: spec.x - 4, top: spec.top, width: 9, borderTop: `1px solid ${INK}` }} />
+            <div className="fixed" style={{ left: spec.x - 4, top: spec.top + spec.h - 1, width: 9, borderTop: `1px solid ${INK}` }} />
+            <span
+              className="fixed text-caption leading-none -translate-y-1/2"
+              style={{ top: spec.top + spec.h / 2, ...(spec.at === 'center' ? { left: spec.x + 8 } : { right: view.w - spec.x + 8 }) }}
+            >
+              {spec.h}
+            </span>
+          </div>
+        ))}
+
+        {/* Component names, as Figma shows them above each instance */}
+        {labels.map(label => (
+          <span key={label.key} className="fixed text-caption leading-none flex items-center gap-1 whitespace-nowrap" style={{ left: label.x, top: label.y - 18 }}>
+            <svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true">
+              <path d="M5 .8 9.2 5 5 9.2.8 5Z" fill="none" stroke={INK} />
+            </svg>
+            {label.name}
+          </span>
+        ))}
 
         {/* Annotations */}
         {notes.map(note => (

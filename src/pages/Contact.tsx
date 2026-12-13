@@ -54,6 +54,7 @@ export default function Contact() {
   return (
     <div className="max-w-xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-32 sm:pb-36">
       <motion.h1
+        data-wf="contact-title"
         className="page-title text-title mb-2"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -61,6 +62,7 @@ export default function Contact() {
         Contact
       </motion.h1>
       <motion.p
+        data-wf="contact-intro"
         className="mb-10 text-body"
         style={{ color: theme.textMuted }}
         initial={{ opacity: 0, y: 20 }}
@@ -70,11 +72,13 @@ export default function Contact() {
         Email is the quickest way to reach me.
       </motion.p>
 
-      <div className="flex flex-col gap-4">
+      <div data-wf-group className="flex flex-col gap-4">
         {contacts.map((contact, i) => (
           // The card itself is static; only the copy button and the open-link arrow are interactive.
           <motion.div
             key={contact.title}
+            data-wf={i === 0 ? 'contact-card' : undefined}
+            data-wf-component="ContactCard"
             className="flex items-center gap-4 p-5 rounded-xl border"
             style={{
               backgroundColor: theme.cardBg,

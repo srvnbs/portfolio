@@ -64,6 +64,7 @@ export default function Projects() {
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-32 sm:pb-36">
       <motion.h1
+        data-wf="work-title"
         className="page-title text-title mb-2"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -71,6 +72,7 @@ export default function Projects() {
         Work
       </motion.h1>
       <motion.p
+        data-wf="work-intro"
         className="mb-6 text-body leading-relaxed"
         style={{ color: theme.textSecondary }}
         initial={{ opacity: 0, y: 20 }}
@@ -88,7 +90,7 @@ export default function Projects() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1 }}
       >
-        <PillButton href={RESUME_PDF} download="SaiSravan_CV.pdf" icon={<Download className="w-4 h-4" />}>
+        <PillButton data-wf="work-resume" href={RESUME_PDF} download="SaiSravan_CV.pdf" icon={<Download className="w-4 h-4" />}>
           Download resume
           <span className="sr-only">(PDF)</span>
         </PillButton>
@@ -96,10 +98,10 @@ export default function Projects() {
 
       {/* Projects */}
       <section aria-labelledby="projects-heading" className="mb-14">
-        <h2 id="projects-heading" className="text-heading font-semibold mb-4">
+        <h2 id="projects-heading" data-wf="work-samples" className="text-heading font-semibold mb-4">
           Work samples
         </h2>
-        <div className="grid grid-cols-1 gap-6">
+        <div data-wf-group className="grid grid-cols-1 gap-6">
           {projects.map((project, i) => (
             <motion.div
               key={project.id}
@@ -108,6 +110,7 @@ export default function Projects() {
               transition={{ delay: 0.1 + i * 0.05 }}
             >
               <Link
+                data-wf-component="ProjectCard"
                 to={`/work/${project.id}`}
                 className="group block rounded-xl border overflow-hidden transition-all duration-200 hover:-translate-y-1"
                 style={{

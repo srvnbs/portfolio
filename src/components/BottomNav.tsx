@@ -55,7 +55,7 @@ export function BottomNav() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <nav aria-label="Main" className="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 max-w-[calc(100vw-2rem)]">
+      <nav aria-label="Main" data-wf-component="BottomNav" className="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 max-w-[calc(100vw-2rem)]">
         <div
           // Frosted glass: the page shows through faintly, so the bar stays lighter than the ink buttons
           className="flex items-center gap-1 p-2 rounded-full backdrop-blur-lg"

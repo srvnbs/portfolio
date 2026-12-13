@@ -59,6 +59,7 @@ export default function Experiments() {
   return (
     <div className="max-w-2xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-32 sm:pb-36">
       <motion.h1
+        data-wf="exp-title"
         className="page-title text-title mb-2"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -66,6 +67,7 @@ export default function Experiments() {
         Experiments
       </motion.h1>
       <motion.p
+        data-wf="exp-intro"
         className="mb-10 text-body"
         style={{ color: theme.textMuted }}
         initial={{ opacity: 0, y: 20 }}
@@ -75,7 +77,7 @@ export default function Experiments() {
         Side projects and creative explorations.
       </motion.p>
 
-      <div className="flex flex-col gap-4">
+      <div data-wf-group className="flex flex-col gap-4">
         {experiments.map((exp, i) => (
           <motion.div
             key={exp.id}
@@ -84,6 +86,8 @@ export default function Experiments() {
             transition={{ delay: 0.1 + i * 0.05 }}
           >
             <Link
+              data-wf={i === 0 ? 'exp-card' : undefined}
+              data-wf-component="ExperimentCard"
               to={exp.path}
               className="group flex items-center gap-5 p-5 rounded-xl border transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
               style={{
