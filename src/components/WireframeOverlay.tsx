@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useTheme } from './Layout';
+import { PenTrail } from './PenTrail';
 
 type Box = { x: number; y: number; w: number; h: number };
 type Note = { target: string; side: 'left' | 'right'; text: string };
@@ -49,7 +50,8 @@ function notesFor(pathname: string): Note[] {
 /**
  * Wireframe mode extras, drawn over the page (see Layout's `wireframe`), like a
  * Figma file: rulers on the top and left edges, a frame label with the page and
- * window size, numbered designer annotations in the margins, a title block with
+ * window size, numbered designer annotations in the margins, a pen-tool trail
+ * (PenTrail), a title block with
  * the switch back to the normal site, and on hover-capable devices a dashed
  * measuring box with width × height around whatever the pointer is on.
  * Keeps its per-frame state here so pointer movement never re-renders pages.
@@ -152,6 +154,8 @@ export function WireframeOverlay() {
   return (
     <div className="wireframe-overlay fixed inset-0 pointer-events-none font-mono text-white" style={{ zIndex: 9998 }}>
       <div aria-hidden="true">
+        <PenTrail />
+
         {/* Measuring box */}
         {box && (
           <>

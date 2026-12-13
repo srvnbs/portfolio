@@ -2,7 +2,6 @@ import { useState, useEffect, useMemo, useCallback, createContext, useContext } 
 import { flushSync } from 'react-dom';
 import { useLocation } from 'react-router-dom';
 import { BottomNav } from './BottomNav';
-import { CursorTrail } from './CursorTrail';
 import { WireframeOverlay } from './WireframeOverlay';
 
 type ThemeContextType = {
@@ -18,7 +17,6 @@ type ThemeContextType = {
     textMuted: string;
     cardBg: string;
     border: string;
-    cursor: string;
     surface: string;
     primary: string;
     onPrimary: string;
@@ -44,7 +42,6 @@ const WIREFRAME: ThemeContextType['theme'] = {
   textMuted: '#b9d3ec',
   cardBg: '#0b4f8a',
   border: 'rgba(255, 255, 255, 0.45)',
-  cursor: '#ffffff',
   surface: '#0e5a9b',
   primary: '#ffffff',
   onPrimary: '#0b4f8a',
@@ -148,7 +145,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
     textMuted: darkMode ? '#888888' : '#666666',
     cardBg: darkMode ? '#242424' : '#ffffff',
     border: darkMode ? '#333333' : '#e5e5e5',
-    cursor: darkMode ? '#f5f5f5' : '#2d2d2d',
     // Neutral backdrop behind screenshots (thumbnails, case-study images)
     surface: darkMode ? '#2a2a2a' : '#f0f0f0',
     // Brand primary: one orange in both themes, for fills, borders, icons and markers.
@@ -166,7 +162,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <ThemeContext.Provider value={contextValue}>
       <div className={`min-h-screen relative font-['Inter',sans-serif] ${wireframe ? 'wireframe-mode' : ''}`} style={{ backgroundColor: theme.bg, color: theme.text }}>
-        <CursorTrail color={theme.cursor} />
         {wireframe && <WireframeOverlay />}
 
         {children}
