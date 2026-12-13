@@ -5,7 +5,8 @@ import { useTheme } from './Layout';
 
 /**
  * Icon at rest; the selected item expands to show its label beside an orange icon
- * on a light orange tint. The label stays in theme.text, so it keeps full contrast.
+ * on a soft neutral pill (the same grey family as hover). Orange only marks the icon,
+ * as it does in PillButton; the label stays in theme.text, so it keeps full contrast.
  */
 function NavItem({ to, label, icon: Icon, active }: {
   to: string;
@@ -23,7 +24,7 @@ function NavItem({ to, label, icon: Icon, active }: {
       className="h-11 min-w-11 flex items-center justify-center rounded-full text-small font-semibold whitespace-nowrap transition-colors duration-200 hover:bg-[var(--hover)] focus-visible:outline-2 focus-visible:outline-offset-2"
       style={{
         color: theme.text,
-        backgroundColor: active ? `color-mix(in srgb, ${theme.primary} 14%, transparent)` : undefined,
+        backgroundColor: active ? `color-mix(in srgb, ${theme.text} 9%, transparent)` : undefined,
         paddingInline: active ? '12px 16px' : undefined,
         outlineColor: theme.primary,
         '--hover': active ? undefined : `color-mix(in srgb, ${theme.text} 7%, transparent)`,
@@ -56,10 +57,10 @@ export function BottomNav() {
     <MotionConfig reducedMotion="user">
       <nav aria-label="Main" className="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 max-w-[calc(100vw-2rem)]">
         <div
-          className="flex items-center gap-1 p-2 rounded-full border"
+          // Frosted glass: the page shows through faintly, so the bar stays lighter than the ink buttons
+          className="flex items-center gap-1 p-2 rounded-full backdrop-blur-lg"
           style={{
-            backgroundColor: theme.cardBg,
-            borderColor: theme.border,
+            backgroundColor: `color-mix(in srgb, ${theme.cardBg} 70%, transparent)`,
             boxShadow: darkMode ? '0 8px 32px rgba(0,0,0,0.4)' : '0 8px 32px rgba(0,0,0,0.12)',
           }}
         >

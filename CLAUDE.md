@@ -43,6 +43,10 @@ Dark mode lives in `src/components/Layout.tsx`, not in pages. It exposes `useThe
 
 `src/data/projects.ts` is the content source: `visibleProjects` (shown; also exported as `projects`) and `archivedProjects` (hidden). Each `Project` may have a `caseStudy` with sections of paragraphs + image paths. Images are served from `public/images/projects/<id>/` and referenced by absolute paths (`/images/...`). Company logos are in `public/images/company-logos/`.
 
+### Buttons
+
+Every primary action uses `PillButton` (`src/components/PillButton.tsx`): a neutral pill in `theme.text` on `theme.bg` with the brand orange only as the dot around its icon. Labels avoid sight-based verbs ("Explore my work", not "See"/"View").
+
 ### External links
 
 Every text link that leaves the site uses `PreviewLink` (`src/components/PreviewLink.tsx`), which gives them one underline style, opens in a new tab and shows a hover preview card (title, description, address) on hover-capable devices. Card text lives in `src/data/linkPreviews.ts`, keyed by exact href; add an entry when adding a link.

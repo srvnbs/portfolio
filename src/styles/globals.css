@@ -445,3 +445,30 @@ html {
   outline: 2px solid #ffffff !important;
   outline-offset: 2px !important;
 }
+
+/* Corner smoothing at 100%, like Figma's (and iOS continuous corners), on cards,
+   images and panels. CSS has no smoothing percentage: at 100% Figma stretches each
+   corner's curve over twice its radius, so this draws a squircle corner at double
+   the radius. Browsers without `corner-shape` keep plain round corners at the
+   normal radius. Not on rounded-full: circles and pills keep their true round ends. */
+@supports (corner-shape: squircle) {
+  .rounded-sm,
+  .rounded-md,
+  .rounded-lg,
+  .rounded-xl,
+  .rounded-2xl,
+  .rounded-3xl,
+  [class*='rounded-t-'] {
+    corner-shape: squircle;
+  }
+  .rounded-sm { border-radius: calc(var(--radius-sm) * 2); }
+  .rounded-md { border-radius: calc(var(--radius-md) * 2); }
+  .rounded-lg { border-radius: calc(var(--radius-lg) * 2); }
+  .rounded-xl { border-radius: calc(var(--radius-xl) * 2); }
+  .rounded-2xl { border-radius: calc(var(--radius-2xl, 1rem) * 2); }
+  .rounded-3xl { border-radius: calc(var(--radius-3xl, 1.5rem) * 2); }
+  .rounded-t-\[1\.25rem\] {
+    border-top-left-radius: 2.5rem;
+    border-top-right-radius: 2.5rem;
+  }
+}

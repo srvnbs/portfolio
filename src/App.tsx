@@ -1,9 +1,9 @@
 import { useRef } from 'react';
-import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { ImageWithFallback } from './components/figma/ImageWithFallback';
 import { PreviewLink } from './components/PreviewLink';
+import { PillButton } from './components/PillButton';
 import { useTheme } from './components/Layout';
 import { usePageTitle } from './hooks/usePageTitle';
 import profileImage from 'figma:asset/81f683565768878cc7a4a6d9706864377017a4e4.png';
@@ -68,15 +68,9 @@ export default function App() {
             </motion.div>
 
             <motion.div {...fadeUp(0.2)} className="mt-10">
-              <Link
-                data-wf="cta"
-                to="/work"
-                className="group inline-flex items-center gap-2 rounded-full px-6 py-3 text-body font-semibold transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4"
-                style={{ backgroundColor: theme.primary, color: theme.onPrimary, outlineColor: theme.primary }}
-              >
-                View work samples
-                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
-              </Link>
+              <PillButton data-wf="cta" to="/work" icon={<ArrowRight className="w-4 h-4" />}>
+                Explore my work
+              </PillButton>
             </motion.div>
           </div>
         </section>

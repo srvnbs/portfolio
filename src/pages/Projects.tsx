@@ -4,6 +4,7 @@ import { ArrowRight, Download } from 'lucide-react';
 import { useTheme } from '../components/Layout';
 import { ProjectThumbnail } from '../components/ProjectThumbnail';
 import { PreviewLink } from '../components/PreviewLink';
+import { PillButton } from '../components/PillButton';
 import { projects } from '../data/projects';
 import { products, skills, RESUME_PDF } from '../data/resume';
 import { usePageTitle } from '../hooks/usePageTitle';
@@ -87,16 +88,10 @@ export default function Projects() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1 }}
       >
-        <a
-          href={RESUME_PDF}
-          download="SaiSravan_CV.pdf"
-          className="group inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-body font-semibold transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4"
-          style={{ backgroundColor: theme.primary, color: theme.onPrimary, outlineColor: theme.primary }}
-        >
-          <Download className="w-4 h-4" aria-hidden="true" />
+        <PillButton href={RESUME_PDF} download="SaiSravan_CV.pdf" icon={<Download className="w-4 h-4" />}>
           Download resume
           <span className="sr-only">(PDF)</span>
-        </a>
+        </PillButton>
       </motion.div>
 
       {/* Projects */}
@@ -287,17 +282,11 @@ export default function Projects() {
       </section>
 
       {/* Closing CTA: repeats the download for readers who reach the end of the page */}
-      <div className="mt-14 pt-10 border-t flex justify-center" style={{ borderColor: theme.border }}>
-        <a
-          href={RESUME_PDF}
-          download="SaiSravan_CV.pdf"
-          className="group inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-body font-semibold transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4"
-          style={{ backgroundColor: theme.primary, color: theme.onPrimary, outlineColor: theme.primary }}
-        >
-          <Download className="w-4 h-4" aria-hidden="true" />
+      <div className="mt-10 pt-8 border-t flex justify-center" style={{ borderColor: theme.border }}>
+        <PillButton href={RESUME_PDF} download="SaiSravan_CV.pdf" icon={<Download className="w-4 h-4" />}>
           Download resume
           <span className="sr-only">(PDF)</span>
-        </a>
+        </PillButton>
       </div>
     </div>
   );

@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { ArrowLeft, ExternalLink, X } from 'lucide-react';
 import { useTheme } from '../components/Layout';
 import { PreviewLink } from '../components/PreviewLink';
+import { PillButton } from '../components/PillButton';
 import { projects } from '../data/projects';
 import { usePageTitle } from '../hooks/usePageTitle';
 
@@ -161,17 +162,9 @@ export default function ProjectDetail() {
         animate={{ opacity: 1 }}
         transition={{ delay: 0.2 }}
       >
-        <a
-          href={project.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-body font-semibold transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4"
-          style={{ backgroundColor: theme.primary, color: theme.onPrimary, outlineColor: theme.primary }}
-        >
-          View full case study on Behance
-          <ExternalLink className="w-4 h-4" aria-hidden="true" />
-          <span className="sr-only">(opens in a new tab)</span>
-        </a>
+        <PillButton href={project.url} external icon={<ExternalLink className="w-4 h-4" />}>
+          Full case study on Behance
+        </PillButton>
       </motion.div>
       )}
 
