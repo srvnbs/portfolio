@@ -234,8 +234,17 @@ export default function Projects() {
           Products designed
         </h2>
         <ol className="space-y-5">
-          {products.map((product) => (
-            <li key={product.name}>
+          {products.map((product, i) => (
+            <li key={product.name} className="grid grid-cols-[1.75rem_1fr]">
+              {/* Visual number; the <ol> already gives screen readers the position */}
+              <span
+                aria-hidden="true"
+                className="text-[15px] leading-6 tabular-nums"
+                style={{ color: theme.textMuted }}
+              >
+                {i + 1}.
+              </span>
+              <div>
               <h3 className="text-[15px] font-semibold leading-6">
                 {product.name}
                 {product.platform && (
@@ -251,6 +260,7 @@ export default function Projects() {
                   {product.details?.map((detail) => <li key={detail}>{detail}</li>)}
                 </ul>
               )}
+              </div>
             </li>
           ))}
         </ol>
