@@ -77,7 +77,7 @@ function specsFor(pathname: string): Spec[] {
     return [
       { from: 'photo', to: 'headline', at: 'center' },
       { from: 'headline', to: 'subline', at: 'center' },
-      { from: 'location', to: 'cta', at: 'center' },
+      { from: 'subline', to: 'cta', at: 'center' },
     ];
   }
   if (pathname === '/work') {

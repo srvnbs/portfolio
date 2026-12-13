@@ -76,14 +76,10 @@ export default function App() {
             </motion.h1>
 
             <motion.div {...fadeUp(0.15)} className="max-w-[750px] mx-auto text-center">
-              <p data-wf="subline" className="text-lead max-w-[24rem] mx-auto text-balance" style={{ color: theme.textSecondary }}>
-                I've spent six years designing for both sides of the counter: the people who use a product,
-                and the businesses that run it.
-              </p>
-              <p className="text-small mt-6" style={{ color: theme.textSecondary }}>
+              <p data-wf="subline" className="text-lead" style={{ color: theme.textSecondary }}>
                 Senior Product Designer at <PreviewLink href="https://www.breadfinancial.com/" className="inline-block">Bread Financial</PreviewLink>
               </p>
-              <p data-wf="location" className="text-small mt-1" style={{ color: theme.textSecondary }}>
+              <p className="text-lead mt-1" style={{ color: theme.textSecondary }}>
                 <span aria-hidden="true">📍</span> Bengaluru, India
               </p>
             </motion.div>
