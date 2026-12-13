@@ -246,7 +246,19 @@ export default function Projects() {
               </span>
               <div>
               <h3 className="text-[15px] font-semibold leading-6">
-                {product.name}
+                {product.url ? (
+                  <a
+                    href={product.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline decoration-1 underline-offset-2 transition-[text-decoration-thickness] duration-200 hover:decoration-2"
+                  >
+                    {product.name}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                ) : (
+                  product.name
+                )}
                 {product.platform && (
                   <span className="font-normal" style={{ color: theme.textMuted }}> · {product.platform}</span>
                 )}

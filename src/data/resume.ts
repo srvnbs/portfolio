@@ -6,6 +6,8 @@ export const RESUME_PDF = '/SaiSravan_CV.pdf';
 export type Product = {
   name: string;
   platform?: string;
+  /** Public product page; the name links to it */
+  url?: string;
   summary: string;
   /** Measured result, shown emphasized */
   outcome?: string;
@@ -30,6 +32,7 @@ export const products: Product[] = [
   },
   {
     name: 'Loanbook',
+    url: 'https://m2pfintech.com/micro-finance/',
     platform: 'Loan officer mobile app',
     summary: 'Field app for loan officers at microfinance organisations.',
     outcome: 'Improved loan officer productivity by 30%.',
@@ -64,15 +67,18 @@ export const products: Product[] = [
   },
   {
     name: 'Loan Origination System',
+    url: 'https://m2pfintech.com/loan-origination-system/',
     summary: 'Portal to verify onboarding borrowers, offer suitable loans and disburse them.',
   },
   {
     name: 'Gold Loans Portal',
+    url: 'https://m2pfintech.com/loan-origination-system/gold-loan/',
     summary:
       'Back-office web portal for gold loan management; the first step towards a platform for all loan types.',
   },
   {
     name: 'Micro Finance Back Office Portal',
+    url: 'https://m2pfintech.com/micro-finance/',
     summary:
       "Streamlines customer onboarding, verification and loan management for internal teams, with portfolio and lead analytics, integrated with the field officer's mobile app.",
   },
