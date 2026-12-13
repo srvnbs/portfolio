@@ -260,6 +260,14 @@ html {
   }
 }
 
+/* Home photo, lights down in dark mode: the dark shot sits under the lit one,
+   which hides in dark mode. It changes with the rest of the page, inside the theme
+   toggle's circle reveal, so the shadow sweeps across the photo with the page. */
+.profile-photo[data-lights='off'] .profile-photo-lit,
+.profile-photo[data-lights='on'] .profile-photo-dark {
+  opacity: 0; /* the unused shot is hidden too, or it shows as a dark hairline on the circle's edge */
+}
+
 .letter-rain-page {
   min-height: 100vh;
   overflow: clip;

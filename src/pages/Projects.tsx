@@ -39,7 +39,7 @@ const experience: Company[] = [
     dates: 'Jun 2022 – Mar 2026',
     roles: [
       { title: 'Specialist – Product Design', dates: 'Sep 2024 – Mar 2026' },
-      { title: 'Associate Manager – Product Design', dates: 'Jun 2022 – Aug 2024' },
+      { title: 'Associate Manager – Product Design', dates: 'Jun 2022 – Sep 2024' },
     ],
   },
   {

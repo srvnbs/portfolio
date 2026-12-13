@@ -6,7 +6,9 @@ import { PreviewLink } from './components/PreviewLink';
 import { PillButton } from './components/PillButton';
 import { useTheme } from './components/Layout';
 import { usePageTitle } from './hooks/usePageTitle';
-import profileImage from 'figma:asset/81f683565768878cc7a4a6d9706864377017a4e4.png';
+import profileImage from './assets/profile.jpg';
+// The same shot with the lights down, for dark mode (lines up pixel for pixel with profile.jpg)
+import profileImageDark from './assets/profile-dark.jpg';
 
 const fadeUp = (delay: number) => ({
   initial: { opacity: 0, y: 10 },
@@ -15,7 +17,7 @@ const fadeUp = (delay: number) => ({
 });
 
 export default function App() {
-  const { theme, toggleWireframe } = useTheme();
+  const { theme, darkMode, toggleWireframe } = useTheme();
   usePageTitle();
 
   // Easter egg: three taps on the photo within 900ms toggle wireframe mode (see Layout)
@@ -41,12 +43,24 @@ export default function App() {
                 data-wf="photo"
                 onClick={onPhotoTap}
                 whileTap={{ scale: 0.96 }}
-                className="w-[100px] h-[100px] sm:w-[120px] sm:h-[120px] md:w-[150px] md:h-[150px] mx-auto rounded-full overflow-hidden select-none touch-manipulation"
+                data-lights={darkMode ? 'off' : 'on'}
+                className="profile-photo relative w-[100px] h-[100px] sm:w-[120px] sm:h-[120px] md:w-[150px] md:h-[150px] mx-auto rounded-full overflow-hidden select-none touch-manipulation"
               >
+                {/* Lights down for dark mode: the dark shot sits underneath and the lit one
+                    hides on top (globals.css, .profile-photo). They line up exactly, so the
+                    theme toggle's circle reveal reads as the room dimming, not a new photo. */}
+                <ImageWithFallback
+                  src={profileImageDark}
+                  alt={darkMode ? 'Sai Sravan Biyyapu - Product Designer' : ''}
+                  aria-hidden={!darkMode || undefined}
+                  className="profile-photo-dark absolute inset-0 w-full h-full object-cover object-center"
+                  draggable={false}
+                />
                 <ImageWithFallback
                   src={profileImage}
-                  alt="Sai Sravan Biyyapu - Product Designer"
-                  className="w-full h-full object-cover object-center"
+                  alt={darkMode ? '' : 'Sai Sravan Biyyapu - Product Designer'}
+                  aria-hidden={darkMode || undefined}
+                  className="profile-photo-lit absolute inset-0 w-full h-full object-cover object-center"
                   draggable={false}
                 />
               </motion.div>
