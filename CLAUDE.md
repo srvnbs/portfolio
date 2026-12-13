@@ -42,6 +42,10 @@ Dark mode lives in `src/components/Layout.tsx`, not in pages. It exposes `useThe
 
 `src/data/projects.ts` is the content source: `visibleProjects` (shown; also exported as `projects`) and `archivedProjects` (hidden). Each `Project` may have a `caseStudy` with sections of paragraphs + image paths. Images are served from `public/images/projects/<id>/` and referenced by absolute paths (`/images/...`). Company logos are in `public/images/company-logos/`.
 
+### External links
+
+Every text link that leaves the site uses `PreviewLink` (`src/components/PreviewLink.tsx`), which gives them one underline style, opens in a new tab and shows a hover preview card (title, description, address) on hover-capable devices. Card text lives in `src/data/linkPreviews.ts`, keyed by exact href; add an entry when adding a link.
+
 ### Page titles and SEO
 
 Pages call `usePageTitle('<Page>')` (`src/hooks/usePageTitle.ts`) for the "<Page> – Sai Sravan Biyyapu" tab-title format; home calls it with no argument (the carrom page doesn't call it yet). Description, Open Graph, Twitter and JSON-LD tags are static in `index.html` (link-preview crawlers don't run JS); `App.tsx` only sets favicon and canonical at runtime.

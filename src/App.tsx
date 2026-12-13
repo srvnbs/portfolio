@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { ImageWithFallback } from './components/figma/ImageWithFallback';
+import { PreviewLink } from './components/PreviewLink';
 import { useTheme } from './components/Layout';
 import { usePageTitle } from './hooks/usePageTitle';
 import profileImage from 'figma:asset/81f683565768878cc7a4a6d9706864377017a4e4.png';
@@ -63,7 +64,7 @@ export default function App() {
 
             <motion.div {...fadeUp(0.15)} className="max-w-[750px] mx-auto text-center">
               <p className="text-[17px] sm:text-[18px] md:text-[20px]" style={{ color: theme.text }}>
-                Senior Product Designer at <a href="https://www.breadfinancial.com/" target="_blank" rel="noopener noreferrer" className="relative inline-block underline decoration-1 underline-offset-2 decoration-from-left transition-[text-decoration-thickness] duration-300 hover:decoration-[1.5px]">Bread Financial</a>, Bengaluru.
+                Senior Product Designer at <PreviewLink href="https://www.breadfinancial.com/" className="inline-block">Bread Financial</PreviewLink>, Bengaluru.
               </p>
             </motion.div>
 

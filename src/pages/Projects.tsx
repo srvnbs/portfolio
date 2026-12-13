@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { ArrowRight, Download } from 'lucide-react';
 import { useTheme } from '../components/Layout';
 import { ProjectThumbnail } from '../components/ProjectThumbnail';
+import { PreviewLink } from '../components/PreviewLink';
 import { projects } from '../data/projects';
 import { products, skills, RESUME_PDF } from '../data/resume';
 import { usePageTitle } from '../hooks/usePageTitle';
@@ -12,7 +13,8 @@ type Role = { title: string; dates: string };
 type Company = {
   company: string;
   logo: string;
-  url: string;
+  /** Company site; leave out to show the name and logo without a link */
+  url?: string;
   /** Overall span at the company; shown next to the company name for single-role companies. */
   dates: string;
   /** Most recent first. A single role is shown without its own dates. */
@@ -49,7 +51,6 @@ const experience: Company[] = [
   {
     company: 'Amazon – Alexa',
     logo: '/images/company-logos/amazon.png',
-    url: 'https://www.amazon.com/',
     dates: 'Jul 2018 – Jan 2021',
     roles: [{ title: 'ML Data Associate', dates: 'Jul 2018 – Jan 2021' }],
   },
@@ -171,27 +172,24 @@ export default function Projects() {
                   }}
                 />
                 <div className="flex items-start gap-3">
-                  <a
-                    href={job.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-hidden="true"
-                    tabIndex={-1}
-                    className="mt-0.5 h-8 w-8 shrink-0"
-                  >
-                    <img src={job.logo} alt="" className="h-full w-full object-contain" loading="lazy" />
-                  </a>
+                  {job.url ? (
+                    <a
+                      href={job.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-hidden="true"
+                      tabIndex={-1}
+                      className="mt-0.5 h-8 w-8 shrink-0"
+                    >
+                      <img src={job.logo} alt="" className="h-full w-full object-contain" loading="lazy" />
+                    </a>
+                  ) : (
+                    <img src={job.logo} alt="" className="mt-0.5 h-8 w-8 shrink-0 object-contain" loading="lazy" />
+                  )}
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
                       <h3 className="text-[15px] font-semibold leading-6">
-                        <a
-                          href={job.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="hover:underline hover:underline-offset-2"
-                        >
-                          {job.company}
-                        </a>
+                        {job.url ? <PreviewLink href={job.url}>{job.company}</PreviewLink> : job.company}
                       </h3>
                       {/* Multi-role companies show dates per role instead of an overall span */}
                       {!multiRole && (
@@ -247,15 +245,9 @@ export default function Projects() {
               <div>
               <h3 className="text-[15px] font-semibold leading-6">
                 {product.url ? (
-                  <a
-                    href={product.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline decoration-1 underline-offset-2 transition-[text-decoration-thickness] duration-200 hover:decoration-2"
-                  >
+                  <PreviewLink href={product.url}>
                     {product.name}
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </a>
+                  </PreviewLink>
                 ) : (
                   product.name
                 )}
