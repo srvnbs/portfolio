@@ -17,7 +17,7 @@ function NavItem({ to, label, icon: Icon, solidIcon: Solid, active }: {
   solidIcon: SolidIcon;
   active: boolean;
 }) {
-  const { theme } = useTheme();
+  const { theme, wireframe } = useTheme();
 
   return (
     <Link
@@ -33,7 +33,8 @@ function NavItem({ to, label, icon: Icon, solidIcon: Solid, active }: {
         '--hover': active ? undefined : `color-mix(in srgb, ${theme.text} 7%, transparent)`,
       } as React.CSSProperties}
     >
-      {active
+      {/* Wireframe mode draws everything as outlines, so the selected tab keeps its outline icon there */}
+      {active && !wireframe
         ? <Solid className="w-5 h-5 shrink-0" style={{ color: theme.primary }} />
         : <Icon strokeWidth={1.5} className="w-5 h-5 shrink-0" style={{ color: theme.text }} aria-hidden="true" />}
       <AnimatePresence initial={false}>

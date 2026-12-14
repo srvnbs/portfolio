@@ -446,8 +446,10 @@ html {
   outline: 1px dashed rgba(255, 255, 255, 0.45);
   outline-offset: 8px;
 }
+/* Masks are left alone: they cut details out of the solid nav icons (SolidNavIcons.tsx),
+   and outlining them would hide the icon */
 .wireframe-mode svg:not(.wireframe-overlay *),
-.wireframe-mode svg *:not(.wireframe-overlay *) {
+.wireframe-mode svg *:not(.wireframe-overlay *, mask, mask *) {
   fill: none !important;
   stroke: #ffffff !important;
   outline: none;
