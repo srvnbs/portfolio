@@ -38,7 +38,7 @@ function notesFor(pathname: string): Note[] {
   if (pathname === '/') {
     return [
       { target: 'photo', side: 'right', text: 'Triple-tap me again to leave the wireframe, or use the switch at the top right.' },
-      { target: 'headline', side: 'left', text: 'Display type: Merriweather at 56px, the only serif on the page. A point of view first; the name follows.' },
+      { target: 'headline', side: 'left', text: 'Display type: Merriweather at 40px, the only serif on the page. A point of view first; the name sits in the corner.' },
       { target: 'cta', side: 'right', text: 'One primary action per page, and the only filled button.' },
     ];
   }

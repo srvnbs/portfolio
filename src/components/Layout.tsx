@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo, useCallback, createContext, useContext } 
 import { flushSync } from 'react-dom';
 import { useLocation } from 'react-router-dom';
 import { BottomNav } from './BottomNav';
+import { NameTag } from './NameTag';
 import { WireframeOverlay } from './WireframeOverlay';
 
 type ThemeContextType = {
@@ -69,6 +70,11 @@ function useCanonicalLink() {
 }
 export const useTheme = () => useContext(ThemeContext);
 
+// True until Layout has mounted: lets a page tell the first load (fade in) from
+// moving between pages (where shared elements such as the profile photo morph instead).
+let firstLoad = true;
+export const isFirstLoad = () => firstLoad;
+
 /**
  * Runs a theme change as a circle that grows from `origin` (View Transitions API),
  * or instantly where unsupported or under prefers-reduced-motion.
@@ -86,6 +92,7 @@ function revealFrom({ x, y }: { x: number; y: number }, update: () => void) {
 
 export function Layout({ children }: { children: React.ReactNode }) {
   useCanonicalLink();
+  useEffect(() => { firstLoad = false; }, []);
 
   // A saved choice wins; otherwise follow the system setting. Read synchronously
   // so the first render already has the right theme (index.html sets the
@@ -164,6 +171,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <div className={`min-h-screen relative font-['Inter',sans-serif] ${wireframe ? 'wireframe-mode' : ''}`} style={{ backgroundColor: theme.bg, color: theme.text }}>
         {wireframe && <WireframeOverlay />}
 
+        <NameTag />
         {children}
         <BottomNav />
       </div>

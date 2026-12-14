@@ -85,7 +85,7 @@
    (text-display, text-title, ...) instead of text-sm/text-xl or px values.
    The games under /experiments keep their own styling. */
 @theme {
-  --text-display: clamp(2.5rem, 1.5rem + 4vw, 3.5rem); /* 40px phone -> 56px desktop: home headline */
+  --text-display: clamp(2rem, 1.5rem + 2vw, 2.5rem); /* 32px phone -> 40px desktop: home headline */
   --text-display--line-height: 1.1;
   --text-title: 1.875rem; /* 30px: page titles */
   --text-title--line-height: 1.2;

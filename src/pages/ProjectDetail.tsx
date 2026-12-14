@@ -38,7 +38,7 @@ export default function ProjectDetail() {
   if (!project) return <Navigate to="/work" replace />;
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-32 sm:pb-36">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-32 sm:pb-36">
       <Link
         to="/work"
         className="inline-flex items-center gap-2 mb-8 text-small transition-opacity hover:opacity-70"

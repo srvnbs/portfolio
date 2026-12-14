@@ -52,7 +52,7 @@ export default function Contact() {
   };
 
   return (
-    <div className="max-w-xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-32 sm:pb-36">
+    <div className="max-w-xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-32 sm:pb-36">
       <motion.h1
         data-wf="contact-title"
         className="page-title text-title mb-2"
