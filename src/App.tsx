@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
-import { PreviewLink } from './components/PreviewLink';
 import { PillButton } from './components/PillButton';
 import { useTheme, isFirstLoad } from './components/Layout';
 import { ProfilePhoto } from './components/ProfilePhoto';
@@ -12,14 +11,6 @@ const fadeUp = (delay: number) => ({
   animate: { opacity: 1, y: 0 },
   transition: { duration: 0.6, delay, ease: 'easeOut' as const },
 });
-
-/** Separator in the facts line: a dot on screen, a comma for screen readers */
-const Dot = ({ color }: { color: string }) => (
-  <>
-    <span aria-hidden="true" className="mx-2" style={{ color }}>·</span>
-    <span className="sr-only">, </span>
-  </>
-);
 
 export default function App() {
   const { theme, toggleWireframe } = useTheme();
@@ -67,20 +58,19 @@ export default function App() {
 
             <motion.div {...fadeUp(0.15)} className="max-w-[750px] mx-auto text-center">
               <p data-wf="subline" className="text-body" style={{ color: theme.textSecondary }}>
-                Consumer products, and the business tools behind them.
+                Consumer products and the business tools behind them.
               </p>
               <p data-wf="facts" className="text-small mt-6" style={{ color: theme.textSecondary }}>
-                6 years<Dot color={theme.textMuted} />
-                Now at{' '}
-                <PreviewLink href="https://www.breadfinancial.com/" className="inline-block">Bread Financial</PreviewLink>
+                Senior Product Designer
+                <span aria-hidden="true" className="mx-2" style={{ color: theme.textMuted }}>·</span>
                 <span className="sr-only">, </span>
-                <span className="block mt-1"><span aria-hidden="true">📍</span> Bengaluru, India</span>
+                <span className="whitespace-nowrap"><span aria-hidden="true">🌏</span> Bengaluru, India</span>
               </p>
             </motion.div>
 
             <motion.div {...fadeUp(0.2)} className="mt-9">
               <PillButton data-wf="cta" to="/work" icon={<ArrowRight className="w-4 h-4" />}>
-                Explore my work
+                Work and resume
               </PillButton>
             </motion.div>
           </div>

@@ -3,8 +3,9 @@ import { useTheme } from './Layout';
 import { ProfilePhoto } from './ProfilePhoto';
 
 /**
- * Name and role in the top-left of every main page. On Home it's plain text (the
- * hero photo is right there); elsewhere it gains the small photo and links home.
+ * Name and role in the top-left of every main page. On Home it's the name alone, as
+ * plain text (the role sits under the headline, the photo is right there); elsewhere
+ * it gains the small photo and the role, and links home.
  * Hidden inside the games under /experiments/… and the dev playground, which have
  * their own full-bleed looks.
  */
@@ -20,11 +21,12 @@ export function NameTag() {
       {!isHome && <ProfilePhoto className="w-8 h-8 shrink-0" />}
       <span>
         <span className="font-semibold" style={{ color: theme.text }}>Sai Sravan Biyyapu</span>
-        <span className="hidden sm:inline" style={{ color: theme.textSecondary }}>
+        {/* On Home the role sits with the location under the headline instead */}
+        {!isHome && <span className="hidden sm:inline" style={{ color: theme.textSecondary }}>
           <span aria-hidden="true" className="mx-2" style={{ color: theme.textMuted }}>·</span>
           <span className="sr-only">, </span>
           Senior Product Designer
-        </span>
+        </span>}
       </span>
     </>
   );

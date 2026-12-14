@@ -1,17 +1,20 @@
 import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
-import { Briefcase, FlaskConical, House, Mail, Moon, Sparkles, Sun, type LucideIcon } from 'lucide-react';
+import { Briefcase, FlaskConical, House, Mail, Moon, Sparkle, Sun, type LucideIcon } from 'lucide-react';
 import { useTheme } from './Layout';
+import { BriefcaseSolid, FlaskSolid, HouseSolid, MailSolid, SparkleSolid, type SolidIcon } from './SolidNavIcons';
 
 /**
- * Icon at rest; the selected item expands to show its label beside an orange icon
+ * Outline icon at rest; the selected item switches to the solid icon and expands to
+ * show its label beside it, in orange
  * on a soft neutral pill (the same grey family as hover). Orange only marks the icon,
  * as it does in PillButton; the label stays in theme.text, so it keeps full contrast.
  */
-function NavItem({ to, label, icon: Icon, active }: {
+function NavItem({ to, label, icon: Icon, solidIcon: Solid, active }: {
   to: string;
   label: string;
   icon: LucideIcon;
+  solidIcon: SolidIcon;
   active: boolean;
 }) {
   const { theme } = useTheme();
@@ -30,7 +33,9 @@ function NavItem({ to, label, icon: Icon, active }: {
         '--hover': active ? undefined : `color-mix(in srgb, ${theme.text} 7%, transparent)`,
       } as React.CSSProperties}
     >
-      <Icon className="w-5 h-5 shrink-0" style={{ color: active ? theme.primary : theme.text }} aria-hidden="true" />
+      {active
+        ? <Solid className="w-5 h-5 shrink-0" style={{ color: theme.primary }} />
+        : <Icon strokeWidth={1.5} className="w-5 h-5 shrink-0" style={{ color: theme.text }} aria-hidden="true" />}
       <AnimatePresence initial={false}>
         {active && (
           <motion.span
@@ -64,13 +69,13 @@ export function BottomNav() {
             boxShadow: darkMode ? '0 8px 32px rgba(0,0,0,0.4)' : '0 8px 32px rgba(0,0,0,0.12)',
           }}
         >
-          <NavItem to="/" label="Home" icon={House} active={pathname === '/'} />
-          <NavItem to="/work" label="Work" icon={Briefcase} active={pathname.startsWith('/work')} />
-          <NavItem to="/experiments" label="Experiments" icon={FlaskConical} active={pathname.startsWith('/experiments')} />
+          <NavItem to="/" label="Home" icon={House} solidIcon={HouseSolid} active={pathname === '/'} />
+          <NavItem to="/work" label="Work" icon={Briefcase} solidIcon={BriefcaseSolid} active={pathname.startsWith('/work')} />
+          <NavItem to="/experiments" label="Experiments" icon={FlaskConical} solidIcon={FlaskSolid} active={pathname.startsWith('/experiments')} />
           {import.meta.env.DEV && (
-            <NavItem to="/playground" label="Playground" icon={Sparkles} active={pathname.startsWith('/playground')} />
+            <NavItem to="/playground" label="Playground" icon={Sparkle} solidIcon={SparkleSolid} active={pathname.startsWith('/playground')} />
           )}
-          <NavItem to="/contact" label="Contact" icon={Mail} active={pathname === '/contact'} />
+          <NavItem to="/contact" label="Contact" icon={Mail} solidIcon={MailSolid} active={pathname === '/contact'} />
 
           {/* Divider: the theme toggle is a setting, not a destination */}
           <span aria-hidden="true" className="w-px h-6 mx-1" style={{ backgroundColor: theme.border }} />
@@ -91,7 +96,7 @@ export function BottomNav() {
             } as React.CSSProperties}
             aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
           >
-            {darkMode ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+            {darkMode ? <Sun strokeWidth={1.5} className="w-5 h-5" /> : <Moon strokeWidth={1.5} className="w-5 h-5" />}
           </button>
         </div>
       </nav>

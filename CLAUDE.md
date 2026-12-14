@@ -29,7 +29,7 @@ Personal portfolio website for Sai Sravan Biyyapu (Senior Product Designer). Mul
 - `/playground`, `/playground/letter-rain` — **dev-only**: registered only when `import.meta.env.DEV`, so they don't exist in production builds (BottomNav shows the Playground link conditionally too)
 - `/contact`
 
-Adding a page means: add the lazy import + `<Route>` in `main.tsx`, and if it should appear in navigation, update `src/components/BottomNav.tsx` (active state is computed from `pathname` prefixes).
+Adding a page means: add the lazy import + `<Route>` in `main.tsx`, and if it should appear in navigation, update `src/components/BottomNav.tsx` (active state is computed from `pathname` prefixes; each item has a Lucide outline icon at 1.5px for rest and a matching solid icon from `src/components/SolidNavIcons.tsx` for the selected state, so a new item needs both).
 
 ### Theming
 
@@ -38,7 +38,7 @@ Dark mode lives in `src/components/Layout.tsx`, not in pages. It exposes `useThe
 - animates the toggle with the View Transitions API from the click origin (`--theme-transition-x/y` CSS vars), skipped under `prefers-reduced-motion`
 - holds **wireframe mode**, an easter egg: three taps on the home photo (`src/App.tsx`) swap `theme` for the `WIREFRAME` palette (white on blue only; blue so it never reads as the light or dark theme) and add `.wireframe-mode` from `globals.css`, which renders the site like Figma's outline mode (no fills; solid white text, hollow only for 30px+ titles; solid outlines on objects such as cards, buttons, images and `[data-wf-component]`, dashed ones on groups such as sections, lists and `[data-wf-group]`; crossed-out images; the home photo as a cyanotype), and render `WireframeOverlay` (rulers, a frame label, numbered annotations pinned to elements marked `data-wf="…"` with their text in `notesFor()`, spacing redlines between `data-wf` pairs from `specsFor()`, the name of each `data-wf-component` above it, a title block with a switch back to normal view, and hover measurements). New pages or components that should show up there need those attributes. It is never saved, so a reload ends it; it reuses the dark toggle's circle-reveal transition
 - is what the profile photo follows (`src/components/ProfilePhoto.tsx`): `src/assets/profile.jpg` (lit) sits over `profile-dark.jpg` (the same shot, lights down; the two must line up pixel for pixel) and hides in dark mode. It changes inside the theme toggle's circle reveal with the rest of the page, so it reads as the room dimming. The home hero and the `NameTag` avatar share a `layoutId`, so leaving Home shrinks the big photo into the corner and coming back grows it (not under reduced motion; `isFirstLoad()` keeps the fade-in for the first load only)
-- renders `NameTag` (`src/components/NameTag.tsx`): "Sai Sravan Biyyapu · Senior Product Designer" in the top-left of every main page (role hidden on phones), plain text on Home and with the small photo plus a link home elsewhere; not shown in the games under `/experiments/…` or the playground. It's absolutely positioned, so pages start at `pt-24 sm:pt-28` to clear it
+- renders `NameTag` (`src/components/NameTag.tsx`): "Sai Sravan Biyyapu · Senior Product Designer" in the top-left of every main page (role hidden on phones), with the small photo plus a link home; on Home just the name as plain text, since the role sits on one line with the location under the headline; not shown in the games under `/experiments/…` or the playground. It's absolutely positioned, so pages start at `pt-24 sm:pt-28` to clear it
 - renders `BottomNav`. The normal site uses the plain system cursor; pointer effects live only in wireframe mode (`PenTrail`). Components that track the pointer keep their per-frame state to themselves, and Layout memoizes `theme` and the context value, so mouse movement never re-renders pages; keep it that way.
 
 ### Project / case-study content
@@ -47,7 +47,7 @@ Dark mode lives in `src/components/Layout.tsx`, not in pages. It exposes `useThe
 
 ### Buttons
 
-Every primary action uses `PillButton` (`src/components/PillButton.tsx`): a neutral pill in `theme.text` on `theme.bg` with the brand orange only as the dot around its icon. Labels avoid sight-based verbs ("Explore my work", not "See"/"View").
+Every primary action uses `PillButton` (`src/components/PillButton.tsx`): a neutral pill in `theme.text` on `theme.bg` with the brand orange only as the dot around its icon. Labels avoid sight-based verbs ("Work and resume", not "See"/"View").
 
 ### External links
 
