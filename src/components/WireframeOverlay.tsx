@@ -44,7 +44,7 @@ function notesFor(pathname: string): Note[] {
   }
   if (pathname === '/work') {
     return [
-      { target: 'work-intro', side: 'right', text: 'Intro in the body grey, so the title leads. It names consumer and B2B work on purpose.' },
+      { target: 'work-intro', side: 'right', text: 'Intro in the body grey, so the title leads. Experience, how I work, then where I am today.' },
       { target: 'work-resume', side: 'right', text: 'Resume up top for recruiters, and again at the end of the page.' },
       { target: 'work-samples', side: 'right', text: 'Case studies first, newest at the top. Experience and skills follow.' },
     ];

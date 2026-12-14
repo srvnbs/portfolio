@@ -79,8 +79,9 @@ export default function Projects() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.05 }}
       >
-        Consumer products, B2B platforms and the internal tools in between. Today I design credit card
-        experiences for customers at Bread Financial.
+        Six years designing consumer apps and the business tools behind them. I start by finding where
+        people struggle, often out in the field, and finish alongside the developers who build the fix.
+        Today, I design credit card experiences for customers at Bread Financial.
       </motion.p>
       <motion.div
         className="mb-10"
